@@ -28,17 +28,6 @@ proyecto_aquanova/
 - https://docs.langchain.com/oss/javascript/langgraph/quickstart
 - https://www.xjavascript.com/blog/langgraph-typescript/
 - https://dev.to/fabrikapp/how-to-implement-a-langchain-langgraph-in-typescript-in-5-minutes-21mh
-agent/
-├── state.ts # Definición del StateSchema (memoria y variables de lod productos)
-├── prompts.ts # Instrucciones del sistema (reglas de negocio, tono del asesor)
-├── tools/ # Herramientas externas que usa el agente
-│ ├── postgres.ts # Consultas SQL (buscar tanques, kits hidráulicos, precios, stock)
-│ └── manuals.ts # Búsqueda RAG en los PDFs técnicos (Pavco, soldaduras PVC/CPVC)
-├── nodes/ # Funciones de cada paso del grafo
-│ ├── advisor.ts # Nodo principal que llama al LLM con el historial y decide acciones
-│ └── validator.ts # Nodo opcional para validar compatibilidad técnica o stock antes de cotizar
-├── edges.ts # Funciones de enrutamiento condicional (deciden hacia qué nodo saltar)
-└── graph.ts # Une todo: importa nodos, edges y estado, hace .compile() y exporta el grafo
 
 # En la base de datos
 
