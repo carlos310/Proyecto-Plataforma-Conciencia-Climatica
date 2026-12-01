@@ -23,7 +23,7 @@ proyecto_aquanova/
 │       └── graph.ts           # Ensamblaje, compilación (.compile()) y exportación del grafo
 ├── database/                  # Scripts SQL de estructura y datos iniciales (PostgreSQL)
 └── docker-compose.yml         # Orquestación de contenedores (Frontend, Backend/Agente, DB)
-
+```
 ## Documentación de referencia
 - https://docs.langchain.com/oss/javascript/langgraph/quickstart
 - https://www.xjavascript.com/blog/langgraph-typescript/
