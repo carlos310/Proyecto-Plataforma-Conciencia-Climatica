@@ -24,10 +24,6 @@ proyecto_aquanova/
 ├── database/                  # Scripts SQL de estructura y datos iniciales (PostgreSQL)
 └── docker-compose.yml         # Orquestación de contenedores (Frontend, Backend/Agente, DB)
 ```
-## Documentación de referencia
-- https://docs.langchain.com/oss/javascript/langgraph/quickstart
-- https://www.xjavascript.com/blog/langgraph-typescript/
-- https://dev.to/fabrikapp/how-to-implement-a-langchain-langgraph-in-typescript-in-5-minutes-21mh
 
 # En la base de datos
 
@@ -98,3 +94,7 @@ Con el propósito de mantener auditoría sobre las acciones frente al agente, se
 
 Se creó adaptador, puerto, adaptador, controlador y rutas API para separar la responsabilidad de invocar al modelo del ticket que se crea cuando el cliente inicia una conversación.
 
+## Documentación de referencia
+- https://docs.langchain.com/oss/javascript/langgraph/quickstart
+- https://www.xjavascript.com/blog/langgraph-typescript/
+- https://dev.to/fabrikapp/how-to-implement-a-langchain-langgraph-in-typescript-in-5-minutes-21mh
