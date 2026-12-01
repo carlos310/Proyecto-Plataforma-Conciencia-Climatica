@@ -1,21 +1,36 @@
 //intermediario que se usa para validar antes de llegar antes de llegar a la ruta original eso es un middleware (para este caso se va a validar el token dado por JWT)
 import {Request, Response, NextFunction} from  "express";
 import { AuthAppplication } from "../../app/AuthApplication.js";
+import { UserAdapter } from "../adapter/userAdapter.js";
 
-export function authenticateToken(req:Request, res:Response, next:NextFunction):void{
+const userAdapter = new UserAdapter();
+
+export async function authenticateToken(req:Request, res:Response, next:NextFunction):Promise<void>{
     const authHeader= req.headers["authorization"];//en el token se pasa un json que iene como clave authorization por eso se usa con el fin de traerlo propiamente
     const token= authHeader&&authHeader.split(" ")[1];//con esto se separa y se obtiene el token
     if(!token){
         res.status(401).json({error:"ERROR EN AUTENTICACIÓN"});
         return;
     }
+
+    let payload: any;
     try {
-        const payload=AuthAppplication.verifyToken(token);
-        (req as any).user=payload;//payload es otra parte del token donde se muestran ams datos el token
-        next();
+        payload=AuthAppplication.verifyToken(token);
     } catch (error) {
         res.status(403).json({error:"Token invalido o expirado"});
         return;
+    }
+
+    try {
+        const user=await userAdapter.getUserById(payload.id);
+        if(!user){
+            res.status(401).json({error:"Usuario inactivo o no encontrado"});
+            return;
+        }
+        (req as any).user={...payload, rol:user.rol};
+        next();
+    } catch (error) {
+        res.status(500).json({error:"Error al validar el usuario"});
     }
 }
 
