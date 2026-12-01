@@ -12,5 +12,8 @@ export class User{
     usu_contrasena!:string;
     @Column({type:"character varying", length:100}) 
     usu_rol!:string; 
+
+    @Column({type:"boolean", default:true})
+    usu_activo!:boolean;
     
 }

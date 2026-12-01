@@ -55,7 +55,7 @@ export class ProductoAdapter implements ProductoPort{
     }
     async updateProducto(id: number, Producto: Partial<ProductoDomain>): Promise<boolean> {
         try {
-            const existingProducto=await this.ProductoRepository.findOne({where : {prod_id:id}});
+            const existingProducto=await this.ProductoRepository.findOne({where : {prod_id:id, prod_activo:true}});
             if(!existingProducto) return false;
             Object.assign(existingProducto, {
                 prod_nombre:Producto.name ?? existingProducto.prod_nombre,
@@ -78,18 +78,19 @@ export class ProductoAdapter implements ProductoPort{
     }
     async deleteProducto(id: number): Promise<boolean> {
         try {
-            const existingProducto= await this.ProductoRepository.findOne({where : {prod_id:id}});
-            if(!existingProducto) return false;
-            await this.ProductoRepository.delete({ prod_id: id });
-            return true;
+            const result = await this.ProductoRepository.update(
+                { prod_id: id, prod_activo: true },
+                { prod_activo: false },
+            );
+            return (result.affected ?? 0) > 0;
         } catch (error) {
-            console.log("Error creating the new Producto", error);
-            throw new Error("Error creando el producto");
+            console.log("Error deactivating the product", error);
+            throw new Error("Error desactivando el producto");
         }
     }
     async getProductoById(id: number): Promise<ProductoDomain | null> {
         try {
-            const existingProducto= await this.ProductoRepository.findOne({where : {prod_id:id}});
+            const existingProducto= await this.ProductoRepository.findOne({where : {prod_id:id, prod_activo:true}});
             return existingProducto? this.toDomain(existingProducto):null;
         } catch (error) {
             console.log("Error finding the new Producto", error);
@@ -99,7 +100,7 @@ export class ProductoAdapter implements ProductoPort{
     
     async getProductoAllProducto(): Promise<ProductoDomain[]> {
         try {
-            const existingProducto= await this.ProductoRepository.find();
+            const existingProducto= await this.ProductoRepository.find({where : {prod_activo:true}});
             return existingProducto.map(p => this.toDomain(p));
         } catch (error) {
             console.log("Error finding Productos", error);

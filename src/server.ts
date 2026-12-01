@@ -15,7 +15,7 @@ import clienteRouter from "./infrastructure/routes/ClienteRoutes.js";
 import empleadoRouter from "./infrastructure/routes/EmpleadoRoutes.js";
 import ventaRouter from "./infrastructure/routes/VentaRoutes.js";
 import facturaRouter from "./infrastructure/routes/FacturaRoutes.js";
-import agenteRouter from "./infrastructure/routes/AgenteRoutes.js";
+import agenteRouter from "./infrastructure/routes/TicketAgenteRoutes.js";
 import cors from "cors";
 
 dotenv.config();

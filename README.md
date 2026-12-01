@@ -97,4 +97,6 @@ Es importante cambiar la tabla de productos en PostgreSQL, se pueden utilizar di
 
 Apartir de este punto se debe estructurar las nuevas variables dentro de la entidad para que TypeORM lo interprete, adaptadores y controladores.
 
+# Conexión a la APIKEY de Gemini
 
+Nota: ASEGURARSE de que KEY este guardada en el .env, nunca en archivos de manera expuesta, Google tiene la capacidad de detectar esto incluso en repositorios de Github y elimina permanetemente la KEY. de igual manera, Github detecta el secreto y aunque se puede guardar, Google toma la decisión de eliminarla sin poder recuperarla.

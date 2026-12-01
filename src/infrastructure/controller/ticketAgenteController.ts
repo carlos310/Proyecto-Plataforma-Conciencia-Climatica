@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { AgenteApplication } from "../../app/agenteApplication.js";
-import { ticketAgente } from "../../domain/agente.js";
+import { ticketAgente } from "../../domain/ticketAgente.js";
 
 type AuthenticatedRequest = Request & {
     user?: {
@@ -21,6 +21,23 @@ function isEstadoConsulta(value: unknown): value is ticketAgente["estadoConsulta
 
 export class AgenteController {
     constructor(private readonly app: AgenteApplication) {}
+
+    async consultarAgente(req: Request, res: Response): Promise<Response> {
+        const user = this.authenticatedUser(req);
+        if (!user) return res.status(401).json({ error: "Usuario no autenticado" });
+        if (!isRecord(req.body)) return res.status(400).json({ error: "El cuerpo de la solicitud no es válido" });
+
+        const mensaje = req.body["mensaje"];
+        if (typeof mensaje !== "string" || !mensaje.trim()) {
+            return res.status(400).json({ error: "El mensaje es obligatorio" });
+        }
+
+        try {
+            return res.status(200).json(await this.app.consultarAgente(mensaje.trim()));
+        } catch (error) {
+            return this.internalError(res, error);
+        }
+    }
 
     private authenticatedUser(req: Request): { id: number; isAdmin: boolean } | null {
         const user = (req as AuthenticatedRequest).user;
@@ -169,6 +186,19 @@ export class AgenteController {
     }
 
     private internalError(res: Response, error: unknown): Response {
+        const cause = error instanceof Error ? error.cause : undefined;
+        const causeInfo = cause instanceof Error
+            ? {
+                name: cause.name,
+                message: cause.message,
+                code: "code" in cause && typeof cause.code === "string" ? cause.code : undefined,
+            }
+            : undefined;
+        console.error("[AgenteController] Error interno", {
+            message: error instanceof Error ? error.message : "Error desconocido",
+            cause: causeInfo,
+        });
+
         return res.status(500).json({
             error: "Error interno del servidor",
             details: error instanceof Error ? error.message : "Error desconocido",

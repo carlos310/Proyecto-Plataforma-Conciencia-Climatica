@@ -1,7 +1,7 @@
 import { Repository } from "typeorm";
-import { ticketAgente as TicketDomain } from "../../domain/agente.js";
-import { ticketPort } from "../../domain/agentePort.js";
-import { ticketAgente as TicketEntity } from "../entities/agente.js";
+import { ticketAgente as TicketDomain } from "../../domain/ticketAgente.js";
+import { ticketPort } from "../../domain/ticketAgentePort.js";
+import { ticketAgente as TicketEntity } from "../entities/ticketAgente.js";
 import { AppDataSource } from "../config/data-base.js";
 
 export class TicketAdapter implements ticketPort {

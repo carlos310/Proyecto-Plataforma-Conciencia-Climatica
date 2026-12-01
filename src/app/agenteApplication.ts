@@ -1,5 +1,6 @@
-import { ticketAgente } from "../domain/agente.js";
-import { ticketPort, modeloPort } from '../domain/agentePort.js';
+import { ticketAgente } from "../domain/ticketAgente.js";
+import { ticketPort } from "../domain/ticketAgentePort.js";
+import type { modeloPort } from "../domain/agentePort.js";
 import { graph, type Grafo } from "./Agent/grafo.js";
 
 export class AgenteApplication{
@@ -7,11 +8,15 @@ export class AgenteApplication{
     // puerto: auditoría de ticket realizada por el usuario
     private port: ticketPort;
     //Leer la estructura del grafo
-    private grafo?: Grafo;
+    private grafo: Grafo;
 
-    constructor(port: ticketPort, modelo?:modeloPort){
+    constructor(port: ticketPort, modelo: modeloPort){
         this.port=port;
-        if (modelo) this.grafo = graph({modelo});
+        this.grafo = graph({ modelo });
+    }
+
+    async consultarAgente(mensaje: string): Promise<Awaited<ReturnType<Grafo["invoke"]>>> {
+        return this.grafo.invoke({ mensaje });
     }
 
     async createTicket(ticket: Omit<ticketAgente, "id">): Promise<number>{

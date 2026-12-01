@@ -63,18 +63,19 @@ export class UserAdapter implements UserPort{
     }
     async deleteUser(id: number): Promise<boolean> {
         try {
-            const existingUser= await this.userRepository.findOne({where : {usu_id:id}});
-            if(!existingUser) return false;
-            await this.userRepository.remove(existingUser);
-            return true;
+            const result = await this.userRepository.update(
+                { usu_id: id, usu_activo: true },
+                { usu_activo: false },
+            );
+            return (result.affected ?? 0) > 0;
         } catch (error) {
-            console.log("Error deleting the new user", error);
-            throw new Error("Error borrando el usuario");
+            console.log("Error deactivating the user", error);
+            throw new Error("Error desactivando el usuario");
         }
     }
     async getUserById(id: number): Promise<UserDomain | null> {
         try {
-            const existingUser= await this.userRepository.findOne({where : {usu_id:id}});
+            const existingUser= await this.userRepository.findOne({where : {usu_id:id, usu_activo:true}});
             return existingUser? this.toDomain(existingUser):null;
         } catch (error) {
             console.log("Error finding the new user", error);
@@ -83,7 +84,7 @@ export class UserAdapter implements UserPort{
     }
     async getUserByEmail(email: string): Promise<UserDomain | null> {
         try {
-            const existingUser= await this.userRepository.findOne({where : {usu_email:email}});
+            const existingUser= await this.userRepository.findOne({where : {usu_email:email, usu_activo:true}});
             return existingUser? this.toDomain(existingUser):null;
         } catch (error) {
             console.log("Error finding the new user", error);
@@ -92,7 +93,7 @@ export class UserAdapter implements UserPort{
     }
     async getUserAllUser(): Promise<UserDomain[]> {
         try {
-            const existingUser= await this.userRepository.find();
+            const existingUser= await this.userRepository.find({where : {usu_activo:true}});
             return existingUser.map(u => this.toDomain(u));
         } catch (error) {
             console.log("Error finding users", error);

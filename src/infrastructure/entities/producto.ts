@@ -22,5 +22,8 @@ export class Producto{
     prod_material!:string;
     @Column({type:"int"})
     prov_id!:number;
+
+    @Column({type:"boolean", default:true})
+    prod_activo!:boolean;
     
 }
