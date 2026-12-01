@@ -100,3 +100,12 @@ Apartir de este punto se debe estructurar las nuevas variables dentro de la enti
 # Conexión a la APIKEY de Gemini
 
 Nota: ASEGURARSE de que KEY este guardada en el .env, nunca en archivos de manera expuesta, Google tiene la capacidad de detectar esto incluso en repositorios de Github y elimina permanetemente la KEY. de igual manera, Github detecta el secreto y aunque se puede guardar, Google toma la decisión de eliminarla sin poder recuperarla.
+
+## Tabla ticketAgente
+
+Con el propósito de mantener auditoría sobre las acciones frente al agente, se creó una tabla ticket y toda su estructura dentro de la arquitectura de la aplicación. Esto ayuda a que se conserven los "tickets" de cada uso con su correspondiente marca de tiempo en caso de que la aplicación quiera mostrar un historial de conversaciones o auditorías de seguridad.
+
+## Adaptación al modelo
+
+Se creó adaptador, puerto, adaptador, controlador y rutas API para separar la responsabilidad de invocar al modelo del ticket que se crea cuando el cliente inicia una conversación.
+
