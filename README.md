@@ -74,7 +74,7 @@ Es importante cambiar la tabla de productos en PostgreSQL, se pueden utilizar di
                 FROM aqua_nova.stg_productos;  
             ```
 
-            1.3 DROP a la tabla de Staging
+   1.3 DROP a la tabla de Staging
 
 2. Eliminar y crear de nuevo la tabla de productos
 
