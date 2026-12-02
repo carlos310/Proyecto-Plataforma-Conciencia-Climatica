@@ -1,0 +1,46 @@
+{
+  "name": "aquanova-frontend",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "serve": "tsx --tsconfig tsconfig.server.json server.ts",
+    "start:prod": "npm run build && npm run serve",
+    "test": "ng test",
+    "test:server": "vitest run --config vitest.server.config.ts",
+    "typecheck:server": "tsc --noEmit -p tsconfig.server.json"
+  },
+  "dependencies": {
+    "@angular/common": "21.2.15",
+    "@angular/compiler": "21.2.15",
+    "@angular/core": "21.2.15",
+    "@angular/forms": "21.2.15",
+    "@angular/platform-browser": "21.2.15",
+    "@angular/router": "21.2.15",
+    "@capacitor/android": "^8.6.2",
+    "@capacitor/cli": "^8.6.2",
+    "@capacitor/core": "^8.6.2",
+    "@capacitor/ios": "^8.6.2",
+    "express": "^5.1.0",
+    "http-proxy-middleware": "^3.0.5",
+    "rxjs": "7.8.2",
+    "tslib": "^2.6.2",
+    "zone.js": "^0.16.3"
+  },
+  "devDependencies": {
+    "@angular/build": "21.2.15",
+    "@angular/cli": "21.2.15",
+    "@angular/compiler-cli": "21.2.15",
+    "@types/express": "^5.0.1",
+    "@types/node": "^20.17.19",
+    "jsdom": "^28.0.0",
+    "prettier": "^3.8.1",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.2",
+    "vitest": "^4.0.8"
+  }
+}

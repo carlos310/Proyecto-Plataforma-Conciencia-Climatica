@@ -1,0 +1,7 @@
+{
+  "watch": ["src", ".env"],
+  "ignore": ["src/**/*.spec.ts", "test"],
+  "ext": "ts,json",
+  "exec": "tsx src/server.ts",
+  "delay": 500
+}
