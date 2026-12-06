@@ -15,7 +15,8 @@ import clienteRouter from "./infrastructure/routes/ClienteRoutes.js";
 import empleadoRouter from "./infrastructure/routes/EmpleadoRoutes.js";
 import ventaRouter from "./infrastructure/routes/VentaRoutes.js";
 import facturaRouter from "./infrastructure/routes/FacturaRoutes.js";
-import agenteRouter from "./infrastructure/routes/TicketAgenteRoutes.js";
+import agenteRouter from "./infrastructure/routes/AgenteRoutes.js";
+import ticketAgenteRouter from "./infrastructure/routes/TicketAgenteRoutes.js";
 import cors from "cors";
 
 dotenv.config();
@@ -49,7 +50,8 @@ app.use("/api/clientes", clienteRouter);
 app.use("/api/empleados", empleadoRouter);
 app.use("/api/ventas", ventaRouter);
 app.use("/api/facturas", facturaRouter);
-app.use("/api/tickets-agente", agenteRouter);
+app.use("/api/agente", agenteRouter);
+app.use("/api/ticket-agente", ticketAgenteRouter);
 
 // Start server
 connectDB().then(() => {

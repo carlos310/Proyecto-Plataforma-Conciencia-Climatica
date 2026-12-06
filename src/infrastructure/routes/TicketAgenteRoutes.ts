@@ -1,29 +1,25 @@
 import { Router, Request, Response } from "express";
-import { AgenteApplication } from "../../app/agenteApplication.js";
-import { GeminiModeloAdapter } from "../adapter/geminiModeloAdapter.js";
+import { ticketApplication } from "../../app/ticketAgenteApplication.js";
 import { TicketAdapter } from "../adapter/ticketAgenteAdapter.js";
-import { AgenteController } from "../controller/ticketAgenteController.js";
+import { ticketAgenteController } from "../controller/ticketAgenteController.js";
 import { authenticateToken, soloAdmin } from "../web/authMiddleware.js";
 
-const agenteRouter = Router();
-const ticketAdapter = new TicketAdapter();
-const modeloAdapter = new GeminiModeloAdapter();
-const agenteApplication = new AgenteApplication(ticketAdapter, modeloAdapter);
-const agenteController = new AgenteController(agenteApplication);
+const ticketAgenteRouter = Router();
+const ticketApp = new ticketApplication(new TicketAdapter());
+const ticketController = new ticketAgenteController(ticketApp);
 
-agenteRouter.post("/consulta", authenticateToken, (req: Request, res: Response) =>
-    agenteController.consultarAgente(req, res));
-agenteRouter.post("/", authenticateToken, (req: Request, res: Response) =>
-    agenteController.createTicket(req, res));
-agenteRouter.get("/", authenticateToken, soloAdmin, (req: Request, res: Response) =>
-    agenteController.getAllTicket(req, res));
-agenteRouter.get("/id/:id", authenticateToken, (req: Request<{ id: string }>, res: Response) =>
-    agenteController.getTicketById(req, res));
-agenteRouter.get("/usuario/:id", authenticateToken, (req: Request<{ id: string }>, res: Response) =>
-    agenteController.getTicketbyUser(req, res));
-agenteRouter.put("/:id", authenticateToken, (req: Request<{ id: string }>, res: Response) =>
-    agenteController.updateTicket(req, res));
-agenteRouter.delete("/:id", authenticateToken, (req: Request<{ id: string }>, res: Response) =>
-    agenteController.deleteTicket(req, res));
+// "/mios" debe ir ANTES de "/:id", o Express interpretaría "mios" como un id
+ticketAgenteRouter.get("/mios", authenticateToken, (req: Request, res: Response) =>
+    ticketController.getMisTickets(req, res));
+ticketAgenteRouter.get("/", authenticateToken, soloAdmin, (req: Request, res: Response) =>
+    ticketController.getAllTicket(req, res));
+ticketAgenteRouter.get("/usuario/:id", authenticateToken, soloAdmin, (req: Request<{ id: string }>, res: Response) =>
+    ticketController.getTicketbyUser(req, res));
+ticketAgenteRouter.get("/:id", authenticateToken, (req: Request<{ id: string }>, res: Response) =>
+    ticketController.getTicketById(req, res));
+ticketAgenteRouter.put("/:id", authenticateToken, soloAdmin, (req: Request<{ id: string }>, res: Response) =>
+    ticketController.updateTicket(req, res));
+ticketAgenteRouter.delete("/:id", authenticateToken, soloAdmin, (req: Request<{ id: string }>, res: Response) =>
+    ticketController.deleteTicket(req, res));
 
-export default agenteRouter;
+export default ticketAgenteRouter;

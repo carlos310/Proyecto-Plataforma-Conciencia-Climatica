@@ -12,15 +12,15 @@ export class TicketAdapter implements ticketPort {
     }
 
     private toDomain(ticket: TicketEntity): TicketDomain {
-        return {
-            id: ticket.ticket_id,
-            usuarioID: ticket.ticket_usuarioID,
-            consulta: ticket.ticket_consulta,
-            estadoConsulta: ticket.ticket_estadoConsulta,
-            estadoTicket: ticket.ticket_estadoTicket,
-            fechaCreacionTicket: ticket.ticket_timestamp,
-        };
-    }
+    return {
+        id: Number(ticket.ticket_id),
+        usuarioID: Number(ticket.ticket_usuarioID),  
+        consulta: ticket.ticket_consulta,
+        estadoConsulta: ticket.ticket_estadoConsulta,
+        estadoTicket: ticket.ticket_estadoTicket,
+        fechaCreacionTicket: ticket.ticket_timestamp,
+    };
+}
 
     private toEntity(ticket: Omit<TicketDomain, "id">): TicketEntity {
         const entity = new TicketEntity();
