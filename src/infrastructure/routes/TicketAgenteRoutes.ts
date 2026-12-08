@@ -11,9 +11,9 @@ const ticketController = new ticketAgenteController(ticketApp);
 // "/mios" debe ir ANTES de "/:id", o Express interpretaría "mios" como un id
 ticketAgenteRouter.get("/mios", authenticateToken, (req: Request, res: Response) =>
     ticketController.getMisTickets(req, res));
-ticketAgenteRouter.get("/", authenticateToken, soloAdmin, (req: Request, res: Response) =>
+ticketAgenteRouter.get("/tickets", authenticateToken, soloAdmin, (req: Request, res: Response) =>
     ticketController.getAllTicket(req, res));
-ticketAgenteRouter.get("/usuario/:id", authenticateToken, soloAdmin, (req: Request<{ id: string }>, res: Response) =>
+ticketAgenteRouter.get("/usuario/:id", authenticateToken, (req: Request<{ id: string }>, res: Response) =>
     ticketController.getTicketbyUser(req, res));
 ticketAgenteRouter.get("/:id", authenticateToken, (req: Request<{ id: string }>, res: Response) =>
     ticketController.getTicketById(req, res));

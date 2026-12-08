@@ -1,15 +1,15 @@
 // agent/grafo.ts
+import { StateGraph, START, END } from "@langchain/langgraph";
 import type { modeloPort } from "../domain/agentePort.js";
-import { promptAsesor } from "./prompts.js";
+import { EstadoAgente } from "./states.js";
+import { crearNodoResponder} from "../agent/nodes/responder.js"
 
 export function graph(deps: { modelo: modeloPort }) {
-  return {
-    async invoke(entrada: { mensaje: string }) {
-      const mensaje = entrada.mensaje.trim();
-      if (!mensaje) throw new Error("El mensaje no puede estar vacío");
-      return { respuesta: await deps.modelo.generarJson(promptAsesor(mensaje)) };
-    },
-  };
+  return new StateGraph(EstadoAgente)
+    .addNode("responder", crearNodoResponder(deps.modelo))
+    .addEdge(START, "responder")
+    .addEdge("responder", END)
+    .compile();
 }
 
 export type Grafo = ReturnType<typeof graph>;

@@ -8,7 +8,9 @@ export class AgenteApplication {
         this.grafo = graph({ modelo });
     }
 
-    async consultarAgente(mensaje: string): Promise<Awaited<ReturnType<Grafo["invoke"]>>> {
-        return this.grafo.invoke({ mensaje });
+    async consultarAgente(mensaje: string) {
+    const texto = mensaje.trim();
+    if (!texto) throw new Error("El mensaje no puede estar vacío");
+    return this.grafo.invoke({ mensaje: texto });
     }
 }
