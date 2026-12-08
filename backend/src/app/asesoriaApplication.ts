@@ -1,0 +1,26 @@
+import type { ticketApplication } from "./ticketAgenteApplication.js";
+import type { AgenteApplication } from "./agenteApplication.js";
+
+export class AsesoriaApplication {
+    constructor(
+        private tickets: ticketApplication,
+        private agente: AgenteApplication,
+    ) {}
+
+    async asesorar(usuarioID: number, mensaje: string) {
+        const ticketId = await this.tickets.createTicket({
+            usuarioID,
+            consulta: mensaje,
+            estadoConsulta: "activa",
+            estadoTicket: true,
+            fechaCreacionTicket: new Date(),
+        });
+        try {
+            const { respuesta } = await this.agente.consultarAgente(mensaje);
+            return { ticketId, respuesta };
+        } catch (error) {
+            await this.tickets.updateTicket(ticketId, { estadoConsulta: "error" });
+            throw error;
+        }
+    }
+}

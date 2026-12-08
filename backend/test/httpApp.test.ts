@@ -6,6 +6,20 @@ import type { AddressInfo } from "node:net";
 import { createApp, ALLOWED_ORIGINS } from "../src/httpApp.js";
 import { AuthAppplication } from "../src/app/AuthApplication.js";
 
+vi.hoisted(() => {
+  if (!process.env["JWT_SECRET"]) {
+    process.env["JWT_SECRET"] = "integration-test-secret";
+  }
+});
+
+vi.mock("../src/infrastructure/adapter/userAdapter.js", () => ({
+  UserAdapter: class {
+    async getUserById() {
+      return { id: 1, rol: "cliente" };
+    }
+  },
+}));
+
 const NGROK_ORIGIN = "https://sphere-elevating-vertical.ngrok-free.dev";
 let server: Server;
 let baseUrl: string;
@@ -89,6 +103,14 @@ describe("autenticación y permisos (sin tocar la base de datos)", () => {
     "/api/compras", "/api/proveedores", "/api/clientes", "/api/empleados", "/api/ventas", "/api/facturas",
   ])("POST %s está montada y protegida (401 sin token)", async (ruta) => {
     const res = await fetch(`${baseUrl}${ruta}`, { method: "POST" });
+    expect(res.status).toBe(401);
+  });
+
+  it.each([
+    ["POST", "/api/agente/consulta"],
+    ["GET", "/api/ticket-agente/mios"],
+  ])("%s %s está montada y protegida (401 sin token)", async (method, ruta) => {
+    const res = await fetch(`${baseUrl}${ruta}`, { method });
     expect(res.status).toBe(401);
   });
 });
