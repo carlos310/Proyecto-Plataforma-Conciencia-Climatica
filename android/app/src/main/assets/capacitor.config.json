@@ -1,0 +1,5 @@
+{
+	"appId": "com.aquanova.app",
+	"appName": "Aqua Nova",
+	"webDir": "dist/aquanova/browser"
+}
