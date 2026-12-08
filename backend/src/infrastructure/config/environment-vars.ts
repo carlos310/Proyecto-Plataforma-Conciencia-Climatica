@@ -7,15 +7,19 @@ export type ReturnEnvironmentVars={
     DB_USER:string;
     DB_PASSWORD:string;
     DB_NAME:string;
+    GEMINI_API_KEY: string;
+    GEMINI_MODEL:string;
 }
  const LoadEnvVars = (): ReturnEnvironmentVars => {
   // Definimos un esquema con Joi para validar
   const schema = Joi.object({
     PORT: Joi.number().default(4000),
-    DB_PORT:Joi.number().default(3002),
+    DB_PORT:Joi.number().default(5432),
     DB_USER:Joi.string(),
     DB_PASSWORD:Joi.string().allow(""),
     DB_NAME:Joi.string(),
+    GEMINI_API_KEY: Joi.string(),
+    GEMINI_MODEL: Joi.string()
   }).unknown();
 
   // Validamos directamente process.env
@@ -31,6 +35,8 @@ export type ReturnEnvironmentVars={
     DB_USER:value.DB_USER,
     DB_PASSWORD:value.DB_PASSWORD,
     DB_NAME:value.DB_NAME,
+    GEMINI_API_KEY: value.GEMINI_API_KEY,
+    GEMINI_MODEL: value.GEMINI_MODEL
   };
 };
 
