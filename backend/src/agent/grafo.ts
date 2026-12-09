@@ -2,12 +2,16 @@
 import { StateGraph, START, END } from "@langchain/langgraph";
 import type { modeloPort } from "../domain/agentePort.js";
 import { EstadoAgente } from "./states.js";
-import { crearNodoResponder} from "../agent/nodes/responder.js"
+import { crearNodoResponder } from "./nodes/responder.js";
+import { crearNodoCargarCatalogo, type CatalogoPort } from "./nodes/cargarCatalogo.js";
 
-export function graph(deps: { modelo: modeloPort }) {
+// Flujo: leer el catálogo de la base de datos → responder con el modelo
+export function graph(deps: { modelo: modeloPort; catalogo: CatalogoPort }) {
   return new StateGraph(EstadoAgente)
+    .addNode("cargarCatalogo", crearNodoCargarCatalogo(deps.catalogo))
     .addNode("responder", crearNodoResponder(deps.modelo))
-    .addEdge(START, "responder")
+    .addEdge(START, "cargarCatalogo")
+    .addEdge("cargarCatalogo", "responder")
     .addEdge("responder", END)
     .compile();
 }

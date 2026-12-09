@@ -14,6 +14,7 @@ import { Factura } from "../entities/factura.js";
 import { ticketAgente } from "../entities/ticketAgente.js";
 import { DropProductoReferencia1795881660000 } from "../migrations/1795881660000-DropProductoReferencia.js";
 import { AddUserLogicalDelete1795890960000 } from "../migrations/1795890960000-AddUserLogicalDelete.js";
+import { VentasIdAutomatico1796000000000 } from "../migrations/1796000000000-VentasIdAutomatico.js";
 import envs from "./environment-vars.js";
 dotenv.config();
 export const AppDataSource= new DataSource({
@@ -27,7 +28,7 @@ export const AppDataSource= new DataSource({
     synchronize: false, //no se usa en prod 
     logging:true,
     entities:[User, Producto, Ingresos,Gastos,Costos,Compras, Proveedor, Cliente, Empleado, Venta, Factura, ticketAgente],
-    migrations:[DropProductoReferencia1795881660000, AddUserLogicalDelete1795890960000]
+    migrations:[DropProductoReferencia1795881660000, AddUserLogicalDelete1795890960000, VentasIdAutomatico1796000000000]
 });
 
 //conetar a la DB

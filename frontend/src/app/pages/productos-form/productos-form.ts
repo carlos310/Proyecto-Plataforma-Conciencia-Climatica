@@ -21,6 +21,8 @@ export class ProductosForm {
         buyValue: valores.precioCompra,
         stock: valores.stock,
         category: valores.categoria,
+        measure: valores.medidas,
+        material: valores.material,
         providerId: valores.providerId,
       });
       this.mensaje = 'Producto creado con éxito';

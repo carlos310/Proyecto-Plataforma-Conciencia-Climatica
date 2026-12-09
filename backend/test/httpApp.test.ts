@@ -108,6 +108,7 @@ describe("autenticación y permisos (sin tocar la base de datos)", () => {
 
   it.each([
     ["POST", "/api/agente/consulta"],
+    ["POST", "/api/pedidos"],
     ["GET", "/api/ticket-agente/mios"],
   ])("%s %s está montada y protegida (401 sin token)", async (method, ruta) => {
     const res = await fetch(`${baseUrl}${ruta}`, { method });

@@ -135,3 +135,20 @@ img, video{
     transform: scale(1.1);
     box-shadow: 0 7px 15px rgba(0, 211, 244, 0.25);
 }
+
+/* Impresión de la factura proforma del Asesor (components/pedido-asesor):
+   si la factura está abierta, se imprime solo ella, sin menú, chat ni botones */
+@media print{
+    body:has(.factura-imprimible) *{ visibility: hidden; }
+    body:has(.factura-imprimible) .factura-imprimible,
+    body:has(.factura-imprimible) .factura-imprimible *{ visibility: visible; }
+    body:has(.factura-imprimible) .factura-imprimible{
+        position: absolute;
+        inset: 0 auto auto 0;
+        width: 100% !important;
+        max-height: none !important;
+        overflow: visible !important;
+        box-shadow: none;
+    }
+    body:has(.factura-imprimible) .no-imprimir{ display: none !important; }
+}

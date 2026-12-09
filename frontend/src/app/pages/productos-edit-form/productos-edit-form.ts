@@ -40,6 +40,8 @@ export class ProductosEditForm {
         buyValue: valores.precioCompra,
         stock: valores.stock,
         category: valores.categoria,
+        measure: valores.medidas,
+        material: valores.material,
         providerId: valores.providerId,
       });
       this.registro = await obtenerPorId<Producto>('productos', this.registro.id);

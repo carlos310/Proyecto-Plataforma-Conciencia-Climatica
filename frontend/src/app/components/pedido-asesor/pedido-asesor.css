@@ -1,0 +1,122 @@
+/* Paleta Aqua Nova: #002328 #004f5b #007b8e #00a7c1 #00d3f4 */
+
+.panel-pedido{
+  background: white;
+  border: 1px solid rgba(0, 123, 142, 0.25);
+  border-radius: 12px;
+  padding: 14px;
+  color: #002328;
+}
+.panel-pedido h3{ color: #004f5b; margin-bottom: 10px; }
+.contador-items{
+  background: #007b8e;
+  color: white;
+  border-radius: 10px;
+  padding: 0 8px;
+  font-size: 0.8em;
+}
+.vacio{ font-size: 0.9em; color: #004f5b; }
+
+.items{ list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.items li{ border-bottom: 1px solid rgba(0, 123, 142, 0.15); padding-bottom: 8px; }
+.item-info{ display: flex; flex-direction: column; font-size: 0.9em; }
+.item-info span{ color: #004f5b; font-size: 0.85em; }
+.item-acciones{ display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+.item-acciones button{
+  width: 26px;
+  height: 26px;
+  border: 1px solid #007b8e;
+  background: #f4fafb;
+  color: #004f5b;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.item-acciones button:disabled{ opacity: 0.4; cursor: not-allowed; }
+.cantidad{ min-width: 20px; text-align: center; }
+.subtotal{ margin-left: auto; font-weight: bold; color: #007b8e; }
+.item-acciones .quitar{ border-color: #b23b3b; color: #b23b3b; }
+.aviso-stock{ color: #8a5a00; font-size: 0.75em; }
+
+.total{ text-align: right; margin: 10px 0; }
+.finalizar, .principal{
+  background: #004f5b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 16px;
+  cursor: pointer;
+}
+.finalizar{ width: 100%; }
+.finalizar:hover, .principal:hover{ background: #007b8e; }
+.secundario{
+  background: white;
+  color: #004f5b;
+  border: 1px solid #004f5b;
+  border-radius: 8px;
+  padding: 9px 16px;
+  cursor: pointer;
+}
+
+/* Ventanas (confirmación y factura) */
+.fondo-modal{
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 35, 40, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+}
+.modal{
+  background: white;
+  color: #002328;
+  border-radius: 12px;
+  padding: 22px;
+  width: min(480px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal h3{ color: #004f5b; margin-bottom: 8px; }
+.resumen{ list-style: none; margin: 10px 0; }
+.resumen li{ display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed rgba(0, 123, 142, 0.3); }
+.aviso-guardar{ font-size: 0.85em; color: #004f5b; }
+.error-guardar{ margin-top: 8px; padding: 8px 10px; border-radius: 6px; background: #fdecec; color: #7a1f1f; }
+.botones button:disabled{ opacity: 0.6; cursor: wait; }
+.estado-pendiente{
+  margin-top: 4px;
+  align-self: flex-end;
+  background: #fff3cd;
+  color: #6b4e00;
+  border: 1px solid #e0b100;
+  border-radius: 10px;
+  padding: 1px 10px;
+  font-weight: bold;
+}
+.botones{ display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 14px; }
+
+/* Factura */
+.factura{ width: min(760px, 100%); }
+.factura-encabezado{
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 3px solid #007b8e;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+.factura-encabezado h2{ color: #004f5b; }
+.factura-encabezado p{ font-size: 0.85em; }
+.factura-datos{ display: flex; flex-direction: column; text-align: right; font-size: 0.9em; }
+.cliente{ margin-bottom: 10px; }
+.factura table{ width: 100%; border-collapse: collapse; font-size: 0.9em; }
+.factura th{ background: #004f5b; color: white; padding: 8px; text-align: left; }
+.factura td{ padding: 8px; border-bottom: 1px solid rgba(0, 123, 142, 0.2); }
+.factura .num{ text-align: right; white-space: nowrap; }
+.factura tfoot td{ font-weight: bold; font-size: 1.05em; border-top: 2px solid #004f5b; }
+.nota{ margin-top: 12px; font-size: 0.75em; color: #004f5b; }
+
+@media (max-width: 600px){
+  .factura-encabezado{ flex-direction: column; }
+  .factura-datos{ text-align: left; }
+}
