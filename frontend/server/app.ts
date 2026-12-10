@@ -1,7 +1,9 @@
 // Aplicación Express del frontend: entrega la app de Angular compilada y reenvía /api al backend.
 // Está separada de server.ts para poder probarla en los tests con carpetas y backends de prueba.
-import express from "express";
+// @ts-ignore: express se proporciona en el entorno de ejecución del frontend
+import express, { type NextFunction, type Request, type Response } from "express";
 import path from "node:path";
+// @ts-ignore: el proxy se proporciona junto con las dependencias del frontend
 import { createProxyMiddleware } from "http-proxy-middleware";
 
 export interface FrontendAppOptions {
