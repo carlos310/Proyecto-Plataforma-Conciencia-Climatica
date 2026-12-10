@@ -1,3 +1,4 @@
+// app/ventaApplication.ts
 import { Venta } from "../domain/venta.js";
 import { VentaPort } from "../domain/ventaPort.js";
 
