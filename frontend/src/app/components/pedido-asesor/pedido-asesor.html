@@ -1,80 +1,237 @@
-<section class="panel-pedido" aria-labelledby="titulo-pedido">
-  <h3 id="titulo-pedido">🛒 Mi pedido @if (pedido.unidades) { <span class="contador-items">{{ pedido.unidades }}</span> }</h3>
+<section
+  class="panel-pedido"
+  aria-labelledby="titulo-pedido"
+>
+  <h3 id="titulo-pedido">
+    🛒 Mi pedido
+
+    @if (pedido.unidades) {
+      <span class="contador-items">
+        {{ pedido.unidades }}
+      </span>
+    }
+  </h3>
 
   @if (pedido.items.length === 0) {
-    <p class="vacio">Agrega productos del catálogo con el botón "Agregar al pedido" en las respuestas del asesor.</p>
+    <p class="vacio">
+      Agrega productos del catálogo con el botón
+      "Agregar al pedido" en las respuestas del asesor.
+    </p>
   } @else {
     <ul class="items">
       @for (item of pedido.items; track item.id) {
         <li>
           <div class="item-info">
             <strong>{{ item.nombre }}</strong>
-            <span>$ {{ item.precio | number: '1.0-2' }} c/u</span>
+
+            <span>
+              $ {{ item.precio | number: '1.0-2' }} c/u
+            </span>
           </div>
+
           <div class="item-acciones">
-            <button type="button" (click)="pedido.cambiarCantidad(item.id, item.cantidad - 1)" [attr.aria-label]="'Quitar una unidad de ' + item.nombre">−</button>
-            <span class="cantidad" aria-live="polite">{{ item.cantidad }}</span>
-            <button type="button" (click)="pedido.cambiarCantidad(item.id, item.cantidad + 1)"
-              [disabled]="item.stockMax !== null && item.cantidad >= item.stockMax"
-              [attr.aria-label]="'Agregar una unidad de ' + item.nombre">+</button>
-            <span class="subtotal">$ {{ subtotal(item) | number: '1.0-2' }}</span>
-            <button type="button" class="quitar" (click)="pedido.quitar(item.id)" [attr.aria-label]="'Quitar ' + item.nombre + ' del pedido'">✕</button>
+            <button
+              type="button"
+              (click)="pedido.cambiarCantidad(item.id, item.cantidad - 1)"
+              [attr.aria-label]="'Quitar una unidad de ' + item.nombre"
+            >
+              −
+            </button>
+
+            <span
+              class="cantidad"
+              aria-live="polite"
+            >
+              {{ item.cantidad }}
+            </span>
+
+            <button
+              type="button"
+              (click)="pedido.cambiarCantidad(item.id, item.cantidad + 1)"
+              [disabled]="
+                item.stockMax !== null &&
+                item.cantidad >= item.stockMax
+              "
+              [attr.aria-label]="'Agregar una unidad de ' + item.nombre"
+            >
+              +
+            </button>
+
+            <span class="subtotal">
+              $ {{ subtotal(item) | number: '1.0-2' }}
+            </span>
+
+            <button
+              type="button"
+              class="quitar"
+              (click)="pedido.quitar(item.id)"
+              [attr.aria-label]="'Quitar ' + item.nombre + ' del pedido'"
+            >
+              ✕
+            </button>
           </div>
-          @if (item.stockMax !== null && item.cantidad >= item.stockMax) {
-            <small class="aviso-stock">Máximo disponible: {{ item.stockMax }}</small>
+
+          @if (
+            item.stockMax !== null &&
+            item.cantidad >= item.stockMax
+          ) {
+            <small class="aviso-stock">
+              Máximo disponible: {{ item.stockMax }}
+            </small>
           }
         </li>
       }
     </ul>
-    <p class="total">Total: <strong>$ {{ pedido.total | number: '1.0-2' }}</strong></p>
-    <button type="button" class="finalizar" (click)="finalizar()">Finalizar pedido</button>
+
+    <p class="total">
+      Total:
+      <strong>
+        $ {{ pedido.total | number: '1.0-2' }}
+      </strong>
+    </p>
+
+    <button
+      type="button"
+      class="finalizar"
+      (click)="finalizar()"
+    >
+      Finalizar pedido
+    </button>
   }
 </section>
 
 <!-- Paso 2: validación final -->
 @if (paso === 'confirmar') {
-  <div class="fondo-modal" (click)="cerrar()">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-confirmar" (click)="$event.stopPropagation()">
-      <h3 id="titulo-confirmar">¿Deseas agregar algo más a tu pedido?</h3>
-      <p>Esto es lo que llevas hasta ahora:</p>
+  <div
+    class="fondo-modal"
+    (click)="cerrar()"
+  >
+    <div
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="titulo-confirmar"
+      (click)="$event.stopPropagation()"
+    >
+      <h3 id="titulo-confirmar">
+        ¿Deseas agregar algo más a tu pedido?
+      </h3>
+
+      <p>
+        Esto es lo que llevas hasta ahora:
+      </p>
+
       <ul class="resumen">
         @for (item of pedido.items; track item.id) {
-          <li>{{ item.cantidad }} × {{ item.nombre }} <span>$ {{ subtotal(item) | number: '1.0-2' }}</span></li>
+          <li>
+            {{ item.cantidad }} × {{ item.nombre }}
+
+            <span>
+              $ {{ subtotal(item) | number: '1.0-2' }}
+            </span>
+          </li>
         }
       </ul>
-      <p class="total">Total: <strong>$ {{ pedido.total | number: '1.0-2' }}</strong></p>
-      <p class="aviso-guardar">Si continúas, tu pedido quedará registrado con una factura <strong>pendiente de pago</strong>.</p>
+
+      <p class="total">
+        Total:
+        <strong>
+          $ {{ pedido.total | number: '1.0-2' }}
+        </strong>
+      </p>
+
+      <p class="aviso-guardar">
+        Si continúas, tu pedido quedará registrado con una factura
+        <strong>pendiente de pago</strong>.
+      </p>
+
       @if (errorGuardar) {
-        <p class="error-guardar" role="alert">{{ errorGuardar }}</p>
+        <p
+          class="error-guardar"
+          role="alert"
+        >
+          {{ errorGuardar }}
+        </p>
       }
+
       <div class="botones">
-        <button type="button" class="secundario" (click)="agregarMas()" [disabled]="guardando">Sí, quiero agregar algo más</button>
-        <button type="button" class="principal" (click)="generarFactura()" [disabled]="guardando">
-          {{ guardando ? 'Guardando factura…' : 'No, generar mi factura' }}
+        <button
+          type="button"
+          class="secundario"
+          (click)="agregarMas()"
+          [disabled]="guardando"
+        >
+          Sí, quiero agregar algo más
+        </button>
+
+        <button
+          type="button"
+          class="principal"
+          (click)="generarFactura()"
+          [disabled]="guardando"
+        >
+          {{
+            guardando
+              ? 'Guardando factura…'
+              : 'No, generar mi factura'
+          }}
         </button>
       </div>
     </div>
   </div>
 }
 
-<!-- Paso 3: factura guardada en la base de datos (pendiente de pago) -->
+<!-- Paso 3: factura guardada en la base de datos -->
 @if (paso === 'factura' && factura) {
-  <div class="fondo-modal" (click)="cerrar()">
-    <div class="modal factura factura-imprimible" role="dialog" aria-modal="true" aria-labelledby="titulo-factura" (click)="$event.stopPropagation()">
+  <div
+    class="fondo-modal"
+    (click)="cerrar()"
+  >
+    <div
+      class="modal factura factura-imprimible"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="titulo-factura"
+      (click)="$event.stopPropagation()"
+    >
       <header class="factura-encabezado">
         <div>
-          <h2 id="titulo-factura">💧 Aqua Nova</h2>
-          <p>Productos para el cuidado y ahorro de agua</p>
+          <h2 id="titulo-factura">
+            💧 Aqua Nova
+          </h2>
+
+          <p>
+            Productos para el cuidado y ahorro de agua
+          </p>
         </div>
+
         <div class="factura-datos">
-          <strong>Factura de venta</strong>
-          <span>N.º {{ factura.numero }}</span>
-          <span>{{ factura.fecha | date: 'dd/MM/yyyy HH:mm' }}</span>
-          <span class="estado-pendiente">{{ factura.estado === 'PENDIENTE' ? 'Pendiente de pago' : factura.estado }}</span>
+          <strong>
+            Factura de venta
+          </strong>
+
+          <span>
+            N.º {{ factura.numero }}
+          </span>
+
+          <span>
+            {{ factura.fecha | date: 'dd/MM/yyyy HH:mm' }}
+          </span>
+
+          <span class="estado-pendiente">
+            {{
+              factura.estado === 'PENDIENTE'
+                ? 'Pendiente de pago'
+                : factura.estado
+            }}
+          </span>
         </div>
       </header>
 
-      <p class="cliente"><strong>Cliente:</strong> {{ factura.cliente }}</p>
+      <p class="cliente">
+        <strong>Cliente:</strong>
+        {{ factura.cliente }}
+      </p>
 
       <table>
         <thead>
@@ -86,33 +243,126 @@
             <th>Subtotal</th>
           </tr>
         </thead>
+
         <tbody>
-          @for (linea of factura.lineas; track linea.productoId) {
+          @for (
+            linea of factura.lineas;
+            track linea.productoId
+          ) {
             <tr>
-              <td>{{ linea.nombre }}</td>
-              <td>{{ linea.categoria }}</td>
-              <td class="num">{{ linea.cantidad }}</td>
-              <td class="num">$ {{ linea.precioUnitario | number: '1.2-2' }}</td>
-              <td class="num">$ {{ linea.subtotal | number: '1.2-2' }}</td>
+              <td>
+                {{ linea.nombre }}
+              </td>
+
+              <td>
+                {{ linea.categoria }}
+              </td>
+
+              <td class="num">
+                {{ linea.cantidad }}
+              </td>
+
+              <td class="num">
+                $ {{ linea.precioUnitario | number: '1.2-2' }}
+              </td>
+
+              <td class="num">
+                $ {{ linea.subtotal | number: '1.2-2' }}
+              </td>
             </tr>
           }
         </tbody>
+
         <tfoot>
           <tr>
-            <td colspan="4">Total a pagar</td>
-            <td class="num">$ {{ factura.total | number: '1.2-2' }}</td>
+            <td colspan="4">
+              Total a pagar
+            </td>
+
+            <td class="num">
+              $ {{ factura.total | number: '1.2-2' }}
+            </td>
           </tr>
         </tfoot>
       </table>
 
       <p class="nota">
-        Factura registrada por el Asesor Aqua Nova en estado pendiente de pago. No es un comprobante de pago:
-        el pedido se confirma cuando Aqua Nova registre el pago. Conserva el número de factura para cualquier consulta.
+        Factura registrada por el Asesor Aqua Nova en estado pendiente
+        de pago. No es un comprobante de pago: el pedido se confirma
+        cuando Aqua Nova registre el pago. Conserva el número de factura
+        para cualquier consulta.
       </p>
 
+      <!-- Nodo de mantenimiento -->
+      @if (mantenimiento) {
+        <section
+          class="mantenimiento"
+          aria-labelledby="titulo-mantenimiento"
+        >
+          <h3 id="titulo-mantenimiento">
+            Recomendaciones para aprovechar tu compra
+          </h3>
+
+          <p>
+            {{ mantenimiento.resumen }}
+          </p>
+
+          @for (
+            instruccion of mantenimiento.instrucciones;
+            track instruccion.producto
+          ) {
+            <article class="instruccion-mantenimiento">
+              <h4>
+                {{ instruccion.producto }}
+
+                <span>
+                  ({{ instruccion.cantidad }})
+                </span>
+              </h4>
+
+              <dl>
+                <dt>Instalación</dt>
+                <dd>
+                  {{ instruccion.instalacion }}
+                </dd>
+
+                <dt>Uso</dt>
+                <dd>
+                  {{ instruccion.uso }}
+                </dd>
+
+                <dt>Mantenimiento</dt>
+                <dd>
+                  {{ instruccion.mantenimiento }}
+                </dd>
+              </dl>
+            </article>
+          }
+        </section>
+      } @else if (errorMantenimiento) {
+        <p class="aviso-mantenimiento">
+          La factura fue creada correctamente.
+          Las instrucciones de mantenimiento no están disponibles
+          por ahora.
+        </p>
+      }
+
       <div class="botones no-imprimir">
-        <button type="button" class="secundario" (click)="cerrar()">Cerrar</button>
-        <button type="button" class="principal" (click)="imprimir()">Imprimir / Guardar PDF</button>
+        <button
+          type="button"
+          class="secundario"
+          (click)="cerrar()"
+        >
+          Cerrar
+        </button>
+
+        <button
+          type="button"
+          class="principal"
+          (click)="imprimir()"
+        >
+          Imprimir / Guardar PDF
+        </button>
       </div>
     </div>
   </div>

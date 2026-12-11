@@ -11,144 +11,256 @@
    #28e2ff
 */
 
-*{
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-/* La página ocupa al menos toda la pantalla y el footer se queda al final, sin espacio en blanco debajo */
-html, body{
-    min-height: 100%;
+
+/* La página ocupa al menos toda la pantalla y el footer se queda al final */
+html,
+body {
+  min-height: 100%;
 }
-body{
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    margin: 0;
-    background-color: #f4fafb;
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background-color: #f4fafb;
 }
-app-root{
-    display: flex;
-    flex-direction: column;
-    flex: 1;
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
-app-root > main{
-    flex: 1 0 auto;
-    width: 100%;
-    min-width: 0;
+
+app-root > main {
+  flex: 1 0 auto;
+  width: 100%;
+  min-width: 0;
 }
+
 /* Las imágenes nunca se salen de la pantalla */
-img, video{
-    max-width: 100%;
-    height: auto;
-}
-.regresar-inicio{
-    border-radius: 100%;
-    background-color: #002328;
-    position: fixed;
-    bottom: 7px;
-    right: 7px;
-    height: 40px;
-    width: 40px;
-    transition: all 0.3s ease;
-}
-.regresar-inicio:hover{
-    background-color: #007b8e;
-    transform: scale(1.15) translateY(-5px);
-}
-.migas-pan{
-    padding-top:20px;
-    align-items: center;
-    padding-left:30px ;
-    background-color: #f4fafb;
-}
-.migas-pan-main{
-    padding-top: 20px;
-    align-items: center;
-    background-color: #f4fafb;
-    padding-left: 30px;
-}
-.btns{
-    border-color: #007b8e;
-    border-radius: 13px;
-    background-color: #007b8e;
-    color: white;
-    width: 300px;
-    height: 50px;
-    text-align: center;
-    font-size: 150%;
-    transition:1s ease;
-    box-shadow: 0 7px 15px rgba(0, 35, 40, 0.12);
-    padding: 10px 20px; 
-
-}
-.btns:hover{
-    background-color: #00a7c1;
-    border-color: #00a7c1;
-    transform: scale(1.2);
-    box-shadow: 0 7px 15px rgba(0, 79, 91, 0.18);
-}
-.btns-white-border{
-    border-color: #004f5b;
-    border-radius: 13px;
-    background-color: white;
-    border:0.2px solid;
-    color: #002328;
-    max-width: 200px;
-    min-width: 50px;
-    width: auto;
-    max-height: 70px;
-    min-height: 50px;
-    height: auto;
-    text-align: center;
-    font-size: 150%;
-    transition:1s ease;
-    box-shadow: 0 7px 15px rgba(0, 35, 40, 0.1);
-    padding: 10px 20px;
-
-}
-.btns-white-border:hover{
-    background-color: #f4fafb;
-    border-color: #007b8e;
-    transform: scale(1.1);
-    box-shadow: 0 7px 15px rgba(0, 79, 91, 0.15);
-}
-.btns-white{
-    border-color: white;
-    border-radius: 13px;
-    background-color: white;
-    color: #007b8e;
-    min-width:250px ;
-    width: auto;
-    min-height: 30px;
-    height: auto;
-    text-align: center;
-    font-size: 150%;
-    transition:1s ease;
-    box-shadow: 0 7px 15px rgba(0, 35, 40, 0.1);
-    padding: 10px 20px;
-}
-.btns-white:hover{
-    background-color: #00d3f4;
-    border-color: #00d3f4;
-    color: #002328;
-    transform: scale(1.1);
-    box-shadow: 0 7px 15px rgba(0, 211, 244, 0.25);
+img,
+video {
+  max-width: 100%;
+  height: auto;
 }
 
-/* Impresión de la factura proforma del Asesor (components/pedido-asesor):
-   si la factura está abierta, se imprime solo ella, sin menú, chat ni botones */
-@media print{
-    body:has(.factura-imprimible) *{ visibility: hidden; }
-    body:has(.factura-imprimible) .factura-imprimible,
-    body:has(.factura-imprimible) .factura-imprimible *{ visibility: visible; }
-    body:has(.factura-imprimible) .factura-imprimible{
-        position: absolute;
-        inset: 0 auto auto 0;
-        width: 100% !important;
-        max-height: none !important;
-        overflow: visible !important;
-        box-shadow: none;
-    }
-    body:has(.factura-imprimible) .no-imprimir{ display: none !important; }
+.regresar-inicio {
+  border-radius: 100%;
+  background-color: #002328;
+  position: fixed;
+  bottom: 7px;
+  right: 7px;
+  height: 40px;
+  width: 40px;
+  transition: all 0.3s ease;
+}
+
+.regresar-inicio:hover {
+  background-color: #007b8e;
+  transform: scale(1.15) translateY(-5px);
+}
+
+.migas-pan {
+  padding-top: 20px;
+  align-items: center;
+  padding-left: 30px;
+  background-color: #f4fafb;
+}
+
+.migas-pan-main {
+  padding-top: 20px;
+  align-items: center;
+  background-color: #f4fafb;
+  padding-left: 30px;
+}
+
+.btns {
+  border-color: #007b8e;
+  border-radius: 13px;
+  background-color: #007b8e;
+  color: white;
+  width: 300px;
+  height: 50px;
+  text-align: center;
+  font-size: 150%;
+  transition: 1s ease;
+  box-shadow: 0 7px 15px rgba(0, 35, 40, 0.12);
+  padding: 10px 20px;
+}
+
+.btns:hover {
+  background-color: #00a7c1;
+  border-color: #00a7c1;
+  transform: scale(1.2);
+  box-shadow: 0 7px 15px rgba(0, 79, 91, 0.18);
+}
+
+.btns-white-border {
+  border-color: #004f5b;
+  border-radius: 13px;
+  background-color: white;
+  border: 0.2px solid;
+  color: #002328;
+  max-width: 200px;
+  min-width: 50px;
+  width: auto;
+  max-height: 70px;
+  min-height: 50px;
+  height: auto;
+  text-align: center;
+  font-size: 150%;
+  transition: 1s ease;
+  box-shadow: 0 7px 15px rgba(0, 35, 40, 0.1);
+  padding: 10px 20px;
+}
+
+.btns-white-border:hover {
+  background-color: #f4fafb;
+  border-color: #007b8e;
+  transform: scale(1.1);
+  box-shadow: 0 7px 15px rgba(0, 79, 91, 0.15);
+}
+
+.btns-white {
+  border-color: white;
+  border-radius: 13px;
+  background-color: white;
+  color: #007b8e;
+  min-width: 250px;
+  width: auto;
+  min-height: 30px;
+  height: auto;
+  text-align: center;
+  font-size: 150%;
+  transition: 1s ease;
+  box-shadow: 0 7px 15px rgba(0, 35, 40, 0.1);
+  padding: 10px 20px;
+}
+
+.btns-white:hover {
+  background-color: #00d3f4;
+  border-color: #00d3f4;
+  color: #002328;
+  transform: scale(1.1);
+  box-shadow: 0 7px 15px rgba(0, 211, 244, 0.25);
+}
+
+/* Impresión aislada de la factura proforma del Asesor.
+   El resto de la pantalla sale del flujo de impresión
+   para no crear páginas vacías. */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    background: #fff !important;
+    overflow: visible !important;
+  }
+
+  /*
+   * Oculta elementos externos para que no ocupen espacio
+   * en el PDF.
+   */
+  body:has(.factura-imprimible) app-root > app-header,
+  body:has(.factura-imprimible) app-root > app-footer,
+  body:has(.factura-imprimible) app-root > main > router-outlet,
+  body:has(.factura-imprimible) app-root > main > app-font-size,
+  body:has(.factura-imprimible)
+    app-root
+    > main
+    > app-asesor-agente
+    .regresar-inicio,
+  body:has(.factura-imprimible)
+    app-root
+    > main
+    > app-asesor-agente
+    .encabezado,
+  body:has(.factura-imprimible)
+    app-root
+    > main
+    > app-asesor-agente
+    .chat,
+  body:has(.factura-imprimible)
+    app-root
+    > main
+    > app-asesor-agente
+    .historial {
+    display: none !important;
+  }
+
+  /*
+   * Elimina alturas, márgenes y espacios heredados.
+   */
+  body:has(.factura-imprimible) app-root,
+  body:has(.factura-imprimible) app-root > main,
+  body:has(.factura-imprimible)
+    app-root
+    > main
+    > app-asesor-agente,
+  body:has(.factura-imprimible)
+    app-root
+    > main
+    > app-asesor-agente
+    .asesor,
+  body:has(.factura-imprimible)
+    app-root
+    > main
+    > app-asesor-agente
+    .contenido,
+  body:has(.factura-imprimible)
+    app-root
+    > main
+    > app-asesor-agente
+    .lateral {
+    display: block !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  /*
+   * Conserva únicamente la factura y sus recomendaciones.
+   */
+  body:has(.factura-imprimible) .fondo-modal,
+  body:has(.factura-imprimible) .modal,
+  body:has(.factura-imprimible) .factura-imprimible {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /*
+   * No mostrar botones dentro del PDF.
+   */
+  body:has(.factura-imprimible) .no-imprimir,
+  body:has(.factura-imprimible) .botones {
+    display: none !important;
+  }
 }
