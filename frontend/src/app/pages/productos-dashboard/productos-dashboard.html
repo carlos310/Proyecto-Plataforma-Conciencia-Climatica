@@ -11,6 +11,8 @@
         <th>Precio de compra</th>
         <th>Stock</th>
         <th>Categoría</th>
+        <th>Medidas</th>
+        <th>Material</th>
       </tr>
     </thead>
     <tbody>
@@ -22,9 +24,73 @@
           <td>{{ producto.buyValue }}</td>
           <td>{{ producto.stock }}</td>
           <td>{{ producto.category }}</td>
+          <td>{{ producto.measure }}</td>
+          <td>{{ producto.material }}</td>
         </tr>
       }
     </tbody>
   </table>
   </div>
+
+  <section class="agente" aria-labelledby="agente-titulo">
+    <header class="agente-cabecera">
+      <div class="agente-icono" aria-hidden="true">✦</div>
+      <div>
+        <h2 id="agente-titulo">Asesor de productos</h2>
+        <p>Pregúntale al agente y recibe recomendaciones.</p>
+      </div>
+    </header>
+
+    <div class="conversacion" aria-live="polite">
+      @for (mensaje of mensajes; track $index) {
+        <article class="mensaje" [class.mensaje-usuario]="mensaje.autor === 'usuario'">
+          <p>{{ mensaje.texto }}</p>
+          @if (mensaje.recomendaciones?.length) {
+            <ul>
+              @for (recomendacion of mensaje.recomendaciones; track $index) {
+                <li>{{ recomendacion }}</li>
+              }
+            </ul>
+          }
+          @if (mensaje.ticketId) {
+            <small>Consulta registrada · ticket #{{ mensaje.ticketId }}</small>
+          }
+        </article>
+      }
+      @if (consultando) {
+        <p class="estado-cargando" role="status">El agente está preparando una respuesta…</p>
+      }
+    </div>
+
+    @if (sesionActiva) {
+      <form class="formulario-agente" (ngSubmit)="enviarConsulta()">
+        <label for="pregunta-agente">Tu pregunta</label>
+        <div class="entrada-agente">
+          <textarea
+            id="pregunta-agente"
+            name="pregunta"
+            [(ngModel)]="pregunta"
+            placeholder="Ej. ¿Qué producto me recomiendan para ahorrar agua?"
+            rows="2"
+            minlength="3"
+            maxlength="1000"
+            required
+            [disabled]="consultando"
+          ></textarea>
+          <button type="submit" [disabled]="consultando || pregunta.trim().length < 3">
+            {{ consultando ? 'Enviando…' : 'Enviar' }}
+          </button>
+        </div>
+        <p class="ayuda">No incluyas información personal. Máximo 1000 caracteres.</p>
+      </form>
+    } @else {
+      <p class="inicio-sesion">
+        <a routerLink="/login">Inicia sesión</a> para conversar con el asesor.
+      </p>
+    }
+
+    @if (errorAgente) {
+      <p class="error-agente" role="alert">{{ errorAgente }}</p>
+    }
+  </section>
 </section>

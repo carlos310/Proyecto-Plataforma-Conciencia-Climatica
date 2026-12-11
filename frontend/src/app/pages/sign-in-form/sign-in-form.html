@@ -1,5 +1,19 @@
-<button onclick="window.location.href='/signIn'" class="regresar-inicio">💧</button>
-<app-users-main-form (guardar)="crear($event)"></app-users-main-form>
-@if (mensaje) {
-<p class="mensaje">{{ mensaje }}</p>
-}
+<button onclick="window.location.href='/signIn'" class="regresar-inicio" aria-label="Subir">💧</button>
+
+<div class="signin-container">
+  <div class="signin-card">
+    <div class="signin-header">
+      <span class="signin-badge">AQUA NOVA</span>
+      <h2>Crear Cuenta</h2>
+      <p>Regístrate para gestionar tus pedidos y consultas con el asesor</p>
+    </div>
+
+    <div class="signin-form-body">
+      <app-users-main-form (guardar)="crear($event)"></app-users-main-form>
+    </div>
+
+    @if (mensaje) {
+      <p class="mensaje">{{ mensaje }}</p>
+    }
+  </div>
+</div>

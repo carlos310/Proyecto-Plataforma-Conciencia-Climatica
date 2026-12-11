@@ -23,6 +23,7 @@ export const ENLACES_PRINCIPALES: EnlaceMenu[] = [
   { etiqueta: 'Amenazas', ruta: '/amenazas', icono: '/assets/iconos/warning-white.png' },
   { etiqueta: 'Ventas', ruta: '/ventas', icono: '/assets/iconos/partner-heart.png' },
   { etiqueta: 'Recursos Hídricos', ruta: '/recursosHidricos', icono: '/assets/iconos/water-white.png' },
+  { etiqueta: 'Asesor IA', ruta: '/asesor', icono: '/assets/iconos/action-white.png', roles: CLIENTE },
   { etiqueta: 'Sign In', ruta: '/signIn', icono: '/assets/iconos/corrections-white.png', soloSinSesion: true },
   { etiqueta: 'Log In', ruta: '/login', icono: '/assets/iconos/corrections-white.png', soloSinSesion: true },
 ];

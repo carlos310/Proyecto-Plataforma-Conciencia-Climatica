@@ -9,6 +9,8 @@ export interface ProductosFormValores {
   precioCompra: number | null;
   stock: string | null;
   categoria: string;
+  medidas: string;
+  material: string;
   providerId: number | null;
 }
 
@@ -23,7 +25,7 @@ export class ProductosMainForm {
   @Output() guardar = new EventEmitter<ProductosFormValores>();
   @Input() soloLectura = false;
 
-  model: ProductosFormValores = { nombre: '', descripcion: '', precioVenta: null, precioCompra: null, stock: null, categoria: '', providerId: null };
+  model: ProductosFormValores = { nombre: '', descripcion: '', precioVenta: null, precioCompra: null, stock: null, categoria: '', medidas: '', material: '', providerId: null };
 
   @Input() set registro(producto: Producto | null) {
     if (!producto) return;
@@ -34,6 +36,8 @@ export class ProductosMainForm {
       precioCompra: producto.buyValue,
       stock: producto.stock,
       categoria: producto.category,
+      medidas: producto.measure ?? '',
+      material: producto.material ?? '',
       providerId: producto.providerId,
     };
   }

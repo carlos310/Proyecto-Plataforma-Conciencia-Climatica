@@ -1,0 +1,145 @@
+<button onclick="window.location.href='/'" class="regresar-inicio" aria-label="Volver al inicio">💧</button>
+
+<section class="asesor">
+  <header class="encabezado">
+    <h2>Asesor Aqua Nova</h2>
+    <p>Cuéntale al asesor tu necesidad de agua y te dará recomendaciones prácticas.</p>
+  </header>
+
+  <div class="contenido">
+    <div class="chat">
+      <div class="conversacion" #conversacion aria-live="polite">
+        @if (mensajes.length === 0) {
+          <div class="bienvenida">
+            <p>¡Hola! Soy el asesor de Aqua Nova. ¿En qué te puedo ayudar?</p>
+            <p class="ayuda">Puedes empezar con una de estas preguntas:</p>
+            <div class="sugerencias">
+              @for (sugerencia of sugerencias; track sugerencia) {
+                <button type="button" (click)="usarSugerencia(sugerencia)" [disabled]="enviando">{{ sugerencia }}</button>
+              }
+            </div>
+          </div>
+        }
+
+        @for (mensaje of mensajes; track $index) {
+          <article class="mensaje" [class.usuario]="mensaje.autor === 'usuario'" [class.agente]="mensaje.autor === 'agente'" [class.error]="mensaje.error">
+            <span class="autor">{{ mensaje.autor === 'usuario' ? 'Tú' : 'Asesor' }} · {{ mensaje.fecha | date: 'shortTime' }}</span>
+            <p>{{ mensaje.texto }}</p>
+
+            @if (mensaje.productosCatalogo?.length) {
+              <h3 class="titulo-catalogo">💧 De nuestro catálogo Aqua Nova</h3>
+              <div class="productos">
+                @for (producto of mensaje.productosCatalogo; track producto.id) {
+                  <div class="producto">
+                    <div class="producto-cabecera">
+                      <strong>{{ producto.nombre }}</strong>
+                      <span class="precio">$ {{ producto.precio | number: '1.0-2' }}</span>
+                    </div>
+                    <span class="categoria">{{ producto.categoria }}</span>
+                    <p class="motivo">{{ producto.motivo }}</p>
+                    <dl>
+                      @if (producto.medidas) { <dt>Medidas</dt><dd>{{ producto.medidas }}</dd> }
+                      @if (producto.material) { <dt>Material</dt><dd>{{ producto.material }}</dd> }
+                      <dt>Stock</dt><dd>{{ producto.stock }}</dd>
+                    </dl>
+                    <button type="button" class="agregar" (click)="agregarAlPedido(producto)" [disabled]="!pedido.puedeAgregar(producto)">
+                      @if (!pedido.puedeAgregar(producto)) {
+                        {{ pedido.cantidadDe(producto.id) ? '✓ En tu pedido (' + pedido.cantidadDe(producto.id) + ') · no hay más stock' : 'Sin stock' }}
+                      } @else if (pedido.cantidadDe(producto.id)) {
+                        ✓ En tu pedido ({{ pedido.cantidadDe(producto.id) }}) · Agregar otro
+                      } @else {
+                        + Agregar al pedido
+                      }
+                    </button>
+                  </div>
+                }
+              </div>
+              <a class="ver-catalogo" href="/productosDashboard">Ver todo el catálogo</a>
+            }
+
+            @if (mensaje.sugerenciasExternas?.length) {
+              <h3 class="titulo-externo">Otras opciones (no las vende Aqua Nova)</h3>
+              <ul class="externos">
+                @for (sugerencia of mensaje.sugerenciasExternas; track $index) {
+                  <li><strong>{{ sugerencia.nombre }}:</strong> {{ sugerencia.motivo }}</li>
+                }
+              </ul>
+            }
+
+            @if (mensaje.recomendaciones?.length) {
+              <h3>Consejos</h3>
+              <ul>
+                @for (recomendacion of mensaje.recomendaciones; track $index) {
+                  <li>{{ recomendacion }}</li>
+                }
+              </ul>
+            }
+          </article>
+        }
+
+        @if (enviando) {
+          <article class="mensaje agente escribiendo">
+            <span class="autor">Asesor</span>
+            <p>Pensando una respuesta<span class="puntos"><span>.</span><span>.</span><span>.</span></span></p>
+          </article>
+        }
+      </div>
+
+      <form class="entrada" (ngSubmit)="enviar()">
+        @if (pedido.items.length) {
+          <div class="aviso-pedido">
+            <span>🛒 El asesor ve tu pedido ({{ pedido.unidades }} {{ pedido.unidades === 1 ? 'producto' : 'productos' }}).</span>
+            @for (sugerencia of sugerenciasPedido; track sugerencia) {
+              <button type="button" (click)="usarSugerencia(sugerencia)" [disabled]="enviando">{{ sugerencia }}</button>
+            }
+          </div>
+        }
+        <label for="mensaje-asesor" class="oculto">Escribe tu consulta</label>
+        <textarea
+          #cajaTexto
+          id="mensaje-asesor"
+          name="mensaje"
+          rows="2"
+          [(ngModel)]="texto"
+          [maxlength]="max"
+          [disabled]="enviando"
+          (keydown)="alPresionarTecla($event)"
+          placeholder="Escribe tu consulta (Enter para enviar, Shift + Enter para nueva línea)"></textarea>
+        <div class="acciones">
+          <span class="contador">{{ texto.length }}/{{ max }}</span>
+          @if (mensajes.length) {
+            <button type="button" class="secundario" (click)="limpiar()" [disabled]="enviando">Limpiar chat</button>
+          }
+          <button type="submit" class="enviar" [disabled]="enviando || !textoValido">Enviar</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="lateral">
+    <app-pedido-asesor (seguirComprando)="seguirComprando()"></app-pedido-asesor>
+
+    <aside class="historial">
+      <h3>Mis consultas</h3>
+      @if (errorHistorial) {
+        <p class="vacio">{{ errorHistorial }}</p>
+      } @else if (historial.length === 0) {
+        <p class="vacio">Aún no has hecho consultas.</p>
+      } @else {
+        <ul>
+          @for (ticket of historial; track ticket.id) {
+            <li>
+              <button type="button" (click)="repetir(ticket)" title="Volver a preguntar esto">
+                <span class="consulta">{{ ticket.consulta }}</span>
+                <span class="meta">
+                  {{ ticket.fechaCreacionTicket | date: 'short' }}
+                  @if (ticket.estadoConsulta === 'error') { · <span class="estado-error">sin respuesta</span> }
+                </span>
+              </button>
+            </li>
+          }
+        </ul>
+      }
+    </aside>
+    </div>
+  </div>
+</section>

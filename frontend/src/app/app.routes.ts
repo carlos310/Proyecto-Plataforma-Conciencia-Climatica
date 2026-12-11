@@ -38,6 +38,7 @@ import { FacturasCreateComponent } from './pages/facturas-create/facturas-create
 import { FacturasEditComponent } from './pages/facturas-edit/facturas-edit';
 import { FacturasDeleteComponent } from './pages/facturas-delete/facturas-delete';
 import { LogInForm } from './pages/log-in-form/log-in-form';
+import { AsesorAgente } from './pages/asesor-agente/asesor-agente';
 import { rolGuard } from './rol.guard';
 import { ADMIN, CLIENTE, EMPLEADO } from './roles';
 
@@ -52,6 +53,9 @@ export const routes: Routes = [
 
     //  tabla de productos
     {path:'productosDashboard', component: ProductosDashboard},
+
+    // Asesor con IA: cualquier usuario con sesión (cada consulta crea un ticket a su nombre)
+    {path:'asesor', component: AsesorAgente, canActivate:[rolGuard], data:{roles: CLIENTE}},
 
     // Empleado: crear registros
     {path:'ingresarProductos', component:ProductosForm, canActivate:[rolGuard], data:{roles: EMPLEADO}},

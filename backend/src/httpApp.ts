@@ -17,6 +17,7 @@ import ventaRouter from "./infrastructure/routes/VentaRoutes.js";
 import facturaRouter from "./infrastructure/routes/FacturaRoutes.js";
 import agenteRouter from "./infrastructure/routes/AgenteRoutes.js";
 import ticketAgenteRouter from "./infrastructure/routes/TicketAgenteRoutes.js";
+import pedidoRouter from "./infrastructure/routes/PedidoRoutes.js";
 
 // Orígenes que pueden llamar a la API desde el navegador
 export const ALLOWED_ORIGINS = [
@@ -64,6 +65,7 @@ export function createApp() {
   app.use("/api/facturas", facturaRouter);
   app.use("/api/agente", agenteRouter);
   app.use("/api/ticket-agente", ticketAgenteRouter);
+  app.use("/api/pedidos", pedidoRouter);
 
   // El frontend ya no se entrega desde aquí: lo sirve frontend/server.ts (o ng serve / nginx)
   return app;

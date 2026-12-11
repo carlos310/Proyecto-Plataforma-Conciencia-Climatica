@@ -1,4 +1,4 @@
-import { GoogleGenAI, Type } from '@google/genai';
+import { GoogleGenAI, type Schema } from '@google/genai';
 import type { modeloPort } from '../../domain/agentePort.js';
 import envs from '../config/environment-vars.js';
 
@@ -30,7 +30,7 @@ export class GeminiModeloAdapter implements modeloPort {
     return this.cliente;
   }
 
-  async generarJson(prompt: string): Promise<unknown> {
+  async generarJson(prompt: string, formato?: object): Promise<unknown> {
     const model = envs.GEMINI_MODEL?.trim();
     if (!model) {
       throw new Error('Falta configurar GEMINI_MODEL para consultar el agente');
@@ -39,7 +39,11 @@ export class GeminiModeloAdapter implements modeloPort {
     const response = await this.getCliente().models.generateContent({
       model,
       contents: prompt,
-      config: { responseMimeType: 'application/json' },
+      config: {
+        responseMimeType: 'application/json',
+        // Formato exacto que pide el agente (agent/schemas.ts); sin esto el modelo inventa sus propias claves
+        ...(formato ? { responseSchema: formato as Schema } : {}),
+      },
     });
     return JSON.parse(response.text ?? '');
   }
