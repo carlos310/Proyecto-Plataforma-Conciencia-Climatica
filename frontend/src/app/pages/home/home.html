@@ -1,23 +1,100 @@
-<section class="hero" id="hero">
-        <div><h1 class="nombre-principal">Aqua Nova</h1> </div>
-        <div><p class="primera-descripcion">ODS 6: Garantizar la disponibilidad de agua y su gestión sostenible para todos</p></div>
-        <button onclick="window.location.href='/recursosHidricos'" class="btns">Explorar Recursos Hídricos</button>
+<div class="dashboard-shell" id="hero">
+    <!-- Barra superior de navegación y estado -->
+    <div class="dashboard-topbar">
+        <div class="migas-pan-main">
+            <span class="status-dot"></span>
+            <a>Panel Principal / Inicio</a>
+        </div>
+        <div class="dashboard-tabs">
+            <button type="button" class="active" onclick="document.getElementById('seccion-ods').scrollIntoView({ behavior: 'smooth' })">
+                ODS 6 &amp; Metas
+            </button>
+            <button type="button" onclick="document.getElementById('seccion-importancia').scrollIntoView({ behavior: 'smooth' })">
+                Impacto Hídrico
+            </button>
+            <button type="button" onclick="document.getElementById('seccion-explora').scrollIntoView({ behavior: 'smooth' })">
+                Módulos
+            </button>
+        </div>
+    </div>
+
+    <!-- Hero Banner Ejecutivo -->
+    <section class="hero">
+        <div class="hero-badge">PLATAFORMA DE CONCIENCIA CLIMÁTICA • ODS 6</div>
+        <h1 class="nombre-principal">Aqua Nova</h1>
+        <p class="primera-descripcion">
+            ODS 6: Garantizar la disponibilidad de agua y su gestión sostenible para todos
+        </p>
+        <div class="hero-actions">
+            <button onclick="window.location.href='/recursosHidricos'" class="btns">
+                Explorar Recursos Hídricos
+            </button>
+            <button onclick="window.location.href='/asesor-agente'" class="btns-outline-light">
+                Consultar Asesor IA
+            </button>
+        </div>
     </section>
-    <div class="migas-pan-main"><a>Inicio</a></div>
-    <button onclick="window.location.href='/home#hero'" class="regresar-inicio">💧</button>
-    <section class="objetivo" >
-        <section >
-            <div class="imagen-main"><img src="assets/iconos/bullseye-solid.png" alt="bullseye-icon"></div>
-            <h1>Objetivo de Desarrollo Sostenible 6</h1>
-            <p class="main-text">
-                El agua es esencial para la vida. Sin embargo, miles de millones de personas 
-                aún carecen de acceso a agua potable segura y saneamiento adecuado. 
-                El ODS 6 busca garantizar que todos tengan acceso a estos servicios básicos para 2030.
-            </p>
-        </section>
-        <section class="datos-main">
-            <Section class="metas-globales">
-                <h2>Metas Globales</h2>
+
+    <!-- Fila de Tarjetas KPI (Datos Críticos en formato Dashboard) -->
+    <section class="kpi-strip">
+        <div class="kpi-card selected">
+            <div class="kpi-top">
+                <span class="kpi-tag">AGUA POTABLE</span>
+                <span class="kpi-alert">Dato Crítico</span>
+            </div>
+            <h3>2.2 mil millones</h3>
+            <p>de personas sin acceso a agua potable segura</p>
+            <div class="kpi-bar"><span style="width: 68%"></span></div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-top">
+                <span class="kpi-tag">SANEAMIENTO</span>
+                <span class="kpi-alert">Alerta Global</span>
+            </div>
+            <h3>3.6 mil millones</h3>
+            <p>sin acceso a saneamiento gestionado de forma segura</p>
+            <div class="kpi-bar"><span style="width: 76%"></span></div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-top">
+                <span class="kpi-tag">AGUAS RESIDUALES</span>
+                <span class="kpi-alert">80% sin tratar</span>
+            </div>
+            <h3>80%</h3>
+            <p>de las aguas residuales se vierten sin tratar</p>
+            <div class="kpi-bar"><span style="width: 80%"></span></div>
+        </div>
+    </section>
+
+    <!-- Panel Principal: Objetivo ODS 6 + Metas Globales -->
+    <section class="objetivo" id="seccion-ods">
+        <div class="panel-grid">
+            <article class="panel-card objetivo-card">
+                <div class="panel-header">
+                    <div class="imagen-main">
+                        <img src="assets/iconos/bullseye-solid.png" alt="bullseye-icon">
+                    </div>
+                    <div>
+                        <span class="panel-subtitle">AGENDA 2030</span>
+                        <h2>Objetivo de Desarrollo Sostenible 6</h2>
+                    </div>
+                </div>
+                <p class="main-text">
+                    El agua es esencial para la vida. Sin embargo, miles de millones de personas
+                    aún carecen de acceso a agua potable segura y saneamiento adecuado.
+                    El ODS 6 busca garantizar que todos tengan acceso a estos servicios básicos para 2030.
+                </p>
+            </article>
+
+            <article class="panel-card metas-globales">
+                <div class="panel-header">
+                    <div>
+                        <span class="panel-subtitle">HOJA DE RUTA</span>
+                        <h2>Metas Globales</h2>
+                    </div>
+                </div>
                 <ul>
                     <li>Lograr acceso universal y equitativo al agua potable segura y asequible</li>
                     <li>Lograr acceso a servicios de saneamiento e higiene adecuados</li>
@@ -25,78 +102,99 @@
                     <li>Aumentar el uso eficiente de los recursos hídricos</li>
                     <li>Proteger y restaurar los ecosistemas relacionados con el agua</li>
                 </ul>
-            </Section>
-            <Section class="datos-criticos">
-                <h2>Datos Críticos</h2>
-                <Div class="personas-sin-acceso">
-                    <h3>2.2 mil millones</h3>
-                    <p>de personas sin acceso a agua potable segura</p>
-                </Div>
-                <Div class="saneamiento-gestionado">
-                    <h3>3.6 mil millones</h3>
-                    <p>sin acceso a saneamiento gestionado de forma segura</p>
-                </Div>
-                <Div class="aguas-residuales">
-                    <h3>80%</h3>
-                    <p>de las aguas residuales se vierten sin tratar</p>
-                </Div>
-
-            </Section>
-        </section>
+            </article>
+        </div>
     </section>
-    <section class="importancia">
-        <div><h1>¿Por qué es importante el agua?</h1></div>
+
+    <!-- Sección Importancia del Agua -->
+    <section class="importancia" id="seccion-importancia">
+        <div class="section-heading">
+            <h2>¿Por qué es importante el agua?</h2>
+            <span>Ejes fundamentales de impacto</span>
+        </div>
         <div class="division-importancia">
-           
-            <div>
-                <h2>Salud y Vida</h2>
+            <div class="widget-card">
+                <span class="widget-num">01</span>
+                <h3>Salud y Vida</h3>
                 <p>
-                    El agua potable segura y el saneamiento adecuado son fundamentales para prevenir enfermedades y mantener la salud. 
+                    El agua potable segura y el saneamiento adecuado son fundamentales para prevenir enfermedades y mantener la salud.
                     La falta de acceso causa millones de muertes anuales, especialmente en niños menores de 5 años.
                 </p>
             </div>
-            <div>
-                <h2>Desarrollo Económico</h2>
+            <div class="widget-card">
+                <span class="widget-num">02</span>
+                <h3>Desarrollo Económico</h3>
                 <p>
-                    El acceso al agua y saneamiento impulsa el desarrollo económico al mejorar la productividad, 
-                    reducir costos de salud y permitir que las personas, especialmente mujeres y niñas, dediquen tiempo a la educación y 
+                    El acceso al agua y saneamiento impulsa el desarrollo económico al mejorar la productividad,
+                    reducir costos de salud y permitir que las personas, especialmente mujeres y niñas, dediquen tiempo a la educación y
                     el trabajo.
                 </p>
             </div>
-            <div>
-                <h2>Ecosistemas Saludables</h2>
+            <div class="widget-card">
+                <span class="widget-num">03</span>
+                <h3>Ecosistemas Saludables</h3>
                 <p>
-                    Los ecosistemas acuáticos saludables proporcionan agua limpia, regulan el clima, 
+                    Los ecosistemas acuáticos saludables proporcionan agua limpia, regulan el clima,
                     protegen contra desastres naturales y albergan una rica biodiversidad que sustenta la vida en el planeta.
                 </p>
             </div>
         </div>
     </section>
-    <section class="explora">
-        <h1>Explora y Aprende</h1>
+
+    <!-- Módulos de Exploración -->
+    <section class="explora" id="seccion-explora">
+        <div class="section-heading">
+            <h2>Explora y Aprende</h2>
+            <span>Acceso directo a módulos</span>
+        </div>
         <div class="explora-clases">
             <div class="explora-seccion">
-                <div class="imagen"><img src="assets/iconos/triangle-exclamation-solid.png" alt="triangle-exclamation-icon"></div>
-                <h2>Amenazas</h2>
-                <p>Conoce las amenazas principales als cuales  son nuestro reto a combatir</p>
-                <button onclick="window.location.href='/amenazas'" class="btns-white-border">Explorar <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1f1f1f"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></button>
+                <div class="explora-top">
+                    <div class="imagen">
+                        <img src="assets/iconos/triangle-exclamation-solid.png" alt="triangle-exclamation-icon">
+                    </div>
+                    <span class="module-badge">Módulo Educativo</span>
+                </div>
+                <h3>Amenazas</h3>
+                <p>Conoce las amenazas principales a las cuales son nuestro reto a combatir</p>
+                <button onclick="window.location.href='/amenazas'" class="btns-white-border">
+                    Explorar
+                    <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px">
+                        <path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/>
+                    </svg>
+                </button>
             </div>
+
             <div class="explora-seccion">
-                <div class="imagen"><img src="assets/iconos/hand-holding-heart-solid.png" alt="hand-holding-heart-icon"></div>
-                <h2>Ventas</h2>
+                <div class="explora-top">
+                    <div class="imagen">
+                        <img src="assets/iconos/hand-holding-heart-solid.png" alt="hand-holding-heart-icon">
+                    </div>
+                    <span class="module-badge">Catálogo &amp; Acción</span>
+                </div>
+                <h3>Ventas</h3>
                 <p>Explora nuestro catálogo especialmente escogido para aportar a nuestra lucha en relación al cuidado del agua</p>
-                <button onclick="window.location.href='/ventas'"  class="btns-white-border" id="ventas-btn">Explorar <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1f1f1f"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></button>
+                <button onclick="window.location.href='/ventas'" class="btns-white-border" id="ventas-btn">
+                    Explorar
+                    <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px">
+                        <path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/>
+                    </svg>
+                </button>
             </div>
         </div>
     </section>
-    <section class="cada-gota-cuenta">
-        <h1>¡Cada Gota Cuenta!</h1>
-        <p>
-            La crisis del agua afecta a miles de millones de personas en todo el mundo. Juntos podemos marcar la diferencia a través de la conciencia, 
-            la acción y el compromiso con un futuro donde todos tengan acceso a agua limpia y saneamiento.
-        </p>
-        <button onclick="window.location.href='/ventas'" class="btns-white">Descubre como ayudar</button>
-    </section>
-    
 
-    
+    <!-- Banner de Cierre -->
+    <section class="cada-gota-cuenta">
+        <div>
+            <h2>¡Cada Gota Cuenta!</h2>
+            <p>
+                La crisis del agua afecta a miles de millones de personas en todo el mundo. Juntos podemos marcar la diferencia a través de la conciencia,
+                la acción y el compromiso con un futuro donde todos tengan acceso a agua limpia y saneamiento.
+            </p>
+        </div>
+        <button onclick="window.location.href='/ventas'" class="btns-white">Descubre cómo ayudar</button>
+    </section>
+
+    <button onclick="window.location.href='/home#hero'" class="regresar-inicio" title="Volver arriba">💧</button>
+</div>

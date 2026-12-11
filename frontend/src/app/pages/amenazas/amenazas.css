@@ -1,372 +1,549 @@
-/* Paleta de colores corporativa Aqua Nova:
-   #000000
-   #002328
-   #004f5b
-   #007b8e
-   #00a7c1
-   #00d3f4
-   #28e2ff
-*/
+/* Paleta Aqua Nova: #002328 #004f5b #007b8e #00a7c1 #00d3f4 #28e2ff */
 
-/*AMENAZAS*/
-.migas-pan{
-    padding-top:40px;
-    
+:host {
+  display: block;
+  background-color: #f4fafb;
+  color: #002328;
 }
-    .amenaza-inicial{
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        background-color: #f4fafb;
-        color: #002328;
-        padding: 40px;
-        
-    }
-.amenaza-img{
-    display: flex;
-    justify-content: center;
-    img{
-        width: 1200px;
-        height: 420px;
-        border-radius: 60px;
-        box-shadow: 0 8px 24px rgba(0, 35, 40, 0.14);
-    }   
+
+.dashboard-shell {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 20px 24px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
 }
-.amenaza-inicial h1{
-    font-size: 240%;
-    text-align: center;
-    padding-bottom: 20px;
-    background-color: #f4fafb;
-    color: #002328;
+
+/* ---------- BARRA SUPERIOR & PESTAÑAS ---------- */
+.dashboard-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: #ffffff;
+  padding: 12px 20px;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 123, 142, 0.18);
+  box-shadow: 0 4px 12px rgba(0, 35, 40, 0.05);
 }
-.amenaza-inicial h2{
-    font-size: 180%;
-    font-weight: normal;
-    text-align: center;
-    padding-bottom: 30px;
-    background-color: #f4fafb;
-    color: #004f5b;
-}       
-      
+
+.migas-pan {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #004f5b;
+}
+
+.migas-pan .status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #00a7c1;
+  box-shadow: 0 0 0 4px rgba(0, 167, 193, 0.2);
+}
+
+.migas-pan a {
+  color: #007b8e;
+  text-decoration: none;
+}
+
+.migas-pan a:hover {
+  text-decoration: underline;
+}
+
+.migas-pan a.actual {
+  color: #002328;
+  pointer-events: none;
+}
+
+.dashboard-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dashboard-tabs button {
+  padding: 7px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 123, 142, 0.25);
+  background: #f4fafb;
+  color: #004f5b;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dashboard-tabs button:hover {
+  background: #e2f6fa;
+  color: #002328;
+}
+
+.dashboard-tabs button.active {
+  background: #007b8e;
+  color: #ffffff;
+  border-color: #007b8e;
+  box-shadow: 0 4px 10px rgba(0, 123, 142, 0.24);
+}
+
+/* ---------- HERO EJECUTIVO ---------- */
+.amenaza-inicial {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 24px;
+  align-items: center;
+  padding: 32px 36px;
+  border-radius: 20px;
+  background: linear-gradient(125deg, #002328 0%, #004f5b 60%, #007b8e 100%);
+  color: #ffffff;
+  border-left: 6px solid #28e2ff;
+  box-shadow: 0 12px 28px rgba(0, 35, 40, 0.15);
+}
+
+@media (max-width: 860px) {
+  .amenaza-inicial {
+    grid-template-columns: 1fr;
+    padding: 26px 22px;
+  }
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 20px;
+  background: rgba(40, 226, 255, 0.14);
+  border: 1px solid rgba(40, 226, 255, 0.45);
+  color: #28e2ff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  margin-bottom: 12px;
+}
+
+.amenaza-inicial h1 {
+  margin: 0 0 10px;
+  font-size: clamp(1.85rem, 3.2vw, 2.45rem);
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.amenaza-inicial h2 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 400;
+  line-height: 1.55;
+  color: #d6f6fc;
+}
+
+.amenaza-img {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid rgba(40, 226, 255, 0.35);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.amenaza-img img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+/* ---------- ENCABEZADOS DE SECCIÓN ---------- */
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #002328;
+}
+
+.section-heading span {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #007b8e;
+}
+
+/* ---------- GRID 6 PRINCIPALES AMENAZAS ---------- */
 .principales-amenazas {
-    display: grid;
-    /* Esto obliga a que siempre sean exactamente 3 columnas */
-    background-color: #f4fafb;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px; /*espacio entre columnas*/
-    padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
 }
-.tituloPrincipalesAmenazas{
-    font-size: 240%;
-    text-align: center;
-    padding-bottom: 30px;
-    background-color: #f4fafb;
-    color: #002328;
-    
+
+@media (max-width: 960px) {
+  .principales-amenazas {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
-meter {
-    width: 100%;
-    height: 10px;
-    accent-color: #007b8e;
+
+@media (max-width: 640px) {
+  .principales-amenazas {
+    grid-template-columns: 1fr;
+  }
 }
 
 .cuadro {
-    background-color: white;
-    padding: 15px 20px;
-    margin: 15px;
-    border-radius: 10px; /* Bordes redondeados */
-    box-shadow: 0 4px 12px rgba(0, 35, 40, 0.08); /* Esa sombra suave */
-    border: 1px solid rgba(0, 123, 142, 0.18);
-    color: #002328;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    cursor: pointer;
-    position: relative;
+  background: #ffffff;
+  border: 1px solid rgba(0, 123, 142, 0.18);
+  border-top: 4px solid #007b8e;
+  border-radius: 16px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 4px 14px rgba(0, 35, 40, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
+
 .cuadro:hover {
-    transform: scale(1.06); /* Se amplía un poco más que el original */
-    border-color: #00a7c1;
-    box-shadow: 0 10px 20px rgba(0, 79, 91, 0.16); /* Sombra que le da profundidad */
-    z-index: 10; /* Lo trae al frente de los demás */
+  transform: translateY(-4px);
+  border-color: #00a7c1;
+  box-shadow: 0 12px 24px rgba(0, 123, 142, 0.14);
 }
 
-
-.titulo-consecuencias{
-    font-size: 240%;
-    text-align: center;
-    padding-bottom: 30px;
-    background-color: #f4fafb;
-    color: #002328;
+.cuadro-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
+.icono-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #e6f7fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nivel-pill {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 20px;
+}
+
+.nivel-pill.critico {
+  background: #fdecea;
+  color: #9e2222;
+  border: 1px solid #f5c2c7;
+}
+
+.nivel-pill.alto {
+  background: #fff4e5;
+  color: #8a4b00;
+  border: 1px solid #ffd59e;
+}
+
+.cuadro h3 {
+  margin: 2px 0 0;
+  font-size: 1.12rem;
+  color: #002328;
+}
+
+.cuadro .desc-corta {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #004f5b;
+  line-height: 1.45;
+}
+
+.cuadro .dato-destacado {
+  margin: 2px 0 4px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #f4fafb;
+  border-left: 3px solid #00a7c1;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #002328;
+  flex: 1;
+}
+
+.nivel-container {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nivel-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #004f5b;
+}
+
+meter {
+  width: 100%;
+  height: 10px;
+  border-radius: 10px;
+}
+
+/* ---------- CONSECUENCIAS GLOBALES (KPI) ---------- */
 .grid-consecuencias {
-    display: grid;
-    /* Esto asegura 3 columnas iguales */
-    grid-template-columns: repeat(3, 1fr); 
-    gap: 30px; 
-    padding: 20px;
-    background-color: #f4fafb;
-    
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 850px) {
+  .grid-consecuencias {
+    grid-template-columns: 1fr;
+  }
 }
 
 .tarjeta-consecuencia {
-    background: white;
-    padding: 30px;
-    border-radius: 15px;
-    text-align: center; /* Centra todo el contenido */
-    box-shadow: 0 4px 15px rgba(0, 35, 40, 0.06); /* Sombra muy suave */
-    border: 1px solid rgba(0, 123, 142, 0.15);
-    color: #002328;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    cursor: pointer;
-    position: relative;
-}
-.tarjeta-consecuencia:hover {
-    transform: scale(1.06); /* Se amplía un poco más que el original */
-    border-color: #00a7c1;
-    box-shadow: 0 10px 20px rgba(0, 79, 91, 0.16); /* Sombra que le da profundidad */
-    z-index: 10; /* Lo trae al frente de los demás */
+  background: #ffffff;
+  border: 1px solid rgba(0, 123, 142, 0.18);
+  border-left: 5px solid #00a7c1;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 4px 14px rgba(0, 35, 40, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Estilo para los números grandes */
+.tarjeta-consecuencia:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 123, 142, 0.14);
+}
+
+.kpi-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: #007b8e;
+  margin-bottom: 6px;
+}
+
 .tarjeta-consecuencia h3 {
-    color: #007b8e; 
-    font-size: 2.5rem;
-    margin-bottom: 10px;
+  margin: 0 0 4px;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #002328;
 }
-.titulo-impacto {
-    font-size: 240%;
-    text-align: center;
-    padding-bottom: 30px;
-    background-color: #f4fafb;
-    color: #002328;
+
+.tarjeta-consecuencia .kpi-sub {
+  margin: 0 0 12px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #007b8e;
 }
+
+.tarjeta-consecuencia h4 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  color: #004f5b;
+}
+
+.tarjeta-consecuencia p:last-child {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #004f5b;
+}
+
+/* ---------- IMPACTO POR REGIONES ---------- */
 .grid-regiones {
-    display: grid;
-    /* Esto asegura 3 columnas iguales */
-    grid-template-columns: repeat(3, 1fr); 
-    gap: 30px; 
-    padding: 20px;
-    background-color: #f4fafb;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
 }
+
+@media (max-width: 850px) {
+  .grid-regiones {
+    grid-template-columns: 1fr;
+  }
+}
+
 .tarjeta-region {
-    background: white;
-    padding: 30px;
-    border-radius: 15px;
-    text-align: center; /* Centra todo el contenido */
-    box-shadow: 0 4px 15px rgba(0, 35, 40, 0.06); /* Sombra muy suave */
-    border: 1px solid rgba(0, 123, 142, 0.15);
-    color: #002328;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    cursor: pointer;
-    position: relative;
+  background: #ffffff;
+  border: 1px solid rgba(0, 123, 142, 0.18);
+  border-radius: 16px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 4px 14px rgba(0, 35, 40, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+
 .tarjeta-region:hover {
-    transform: scale(1.06); /* Se amplía un poco más que el original */
-    border-color: #00a7c1;
-    box-shadow: 0 10px 20px rgba(0, 79, 91, 0.16); /* Sombra que le da profundidad */
-    z-index: 10; /* Lo trae al frente de los demás */
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 123, 142, 0.14);
 }
 
 .tarjeta-region h3 {
-    color: #004f5b; 
-    margin-bottom: 15px;
+  margin: 0;
+  font-size: 1.15rem;
+  color: #002328;
 }
 
-.etiqueta {
-    display: inline-block;
-    background-color: rgba(0, 123, 142, 0.12); 
-    color: #004f5b;
-    border: 1px solid rgba(0, 123, 142, 0.25);
-    padding: 8px 12px;
-    border-radius: 8px;
-    font-weight: bold;
-    margin-top: 15px;
+.tarjeta-region p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #004f5b;
 }
-/* Esto es lo que pone las dos columnas lado a lado */
+
+.tarjeta-region .etiqueta {
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #e6f7fa;
+  border: 1px solid rgba(0, 167, 193, 0.35);
+  color: #004f5b;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* ---------- IMPACTO MULTIDIMENSIONAL Y AMBIENTAL ---------- */
 .contenedor-columnas {
-    display: grid;
-    grid-template-columns: 1fr 1fr; /* Divide el espacio en dos partes iguales */
-    gap: 40px; /* Espacio entre la columna de Salud y Desarrollo */
-    padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
 }
 
-.multidimensional {
-    background-color: #ffffff; 
-    padding: 40px;
-    border-radius: 20px;
-    border: 1px solid rgba(0, 123, 142, 0.20); 
-    margin: 30px auto;
-    max-width: 1100px;
-    box-shadow: 0 12px 24px rgba(0, 35, 40, 0.06);
-}
-.multidimensional h2 {
-    color: #002328; 
-    margin-bottom: 15px;
-    text-align: center;
-}
-.multidimensional p {
-    color: #004f5b;
-    text-align: center;
-}
-.columna ul {
-    list-style: none; 
-    padding: 0;
+@media (max-width: 850px) {
+  .contenedor-columnas {
+    grid-template-columns: 1fr;
+  }
 }
 
-.columna li {
-    margin-bottom: 15px;
-    padding-left: 20px;
-    position: relative;
-    color: #002328;
+.columna {
+  background: #ffffff;
+  border: 1px solid rgba(0, 123, 142, 0.18);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 14px rgba(0, 35, 40, 0.05);
 }
-
-.columna li::before {
-    content: "•";
-    color: #00a7c1; 
-    font-weight: bold;
-    position: absolute;
-    left: 0;
-}
-.impacto-ambiental {
-    background-color: #ffffff; 
-    padding: 40px;
-    border-radius: 20px;
-    border: 1px solid rgba(0, 123, 142, 0.20); 
-    margin: 30px auto;
-    max-width: 1100px;
-    box-shadow: 0 12px 24px rgba(0, 35, 40, 0.06);
-}
-.impacto-ambiental h2 {
-    color: #002328; 
-    text-align: center;
-}
-
 
 .columna h3 {
-    color: #007b8e; 
-    margin-bottom: 15px;
-}
-.curso {
-    background: linear-gradient(90deg, #002328 0%, #004f5b 55%, #007b8e 100%);
-    text-align: center;
-    padding: 60px 40px;
-    border-radius: 20px;
-    border: 1px solid #007b8e;
-    margin: 40px 0;
-    color: white;
-    
+  margin: 0 0 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e6f7fa;
+  font-size: 1.12rem;
+  color: #002328;
 }
 
+.columna > p {
+  margin: 0 0 12px;
+  font-size: 0.92rem;
+  color: #004f5b;
+}
+
+.columna ul {
+  list-style-image: url("/assets/iconos/listWaterDrop.png");
+  padding-left: 22px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.columna ul li {
+  padding: 8px 12px;
+  background: #f4fafb;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  color: #002328;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.columna ul li:hover {
+  transform: translateX(4px);
+  background: #e6f7fa;
+}
+
+/* ---------- BANNER CIERRE ---------- */
+.curso {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 30px 34px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #002328 0%, #004f5b 60%, #007b8e 100%);
+  color: #ffffff;
+}
 
 .curso h2 {
-    color: white;
-    margin-bottom: 15px;
+  margin: 0 0 8px;
+  font-size: 1.5rem;
 }
 
 .curso p {
-    max-width: 600px;
-    margin: 0 auto 30px auto;
-    color: #e6f7fa;
-    
-}
-.impacto-potencial {
-    background-color: rgba(0, 123, 142, 0.10);
-    border: 1px solid rgba(0, 123, 142, 0.20);
-    border-radius: 24px;
-    padding: 50px;
-    max-width: 1100px;
-    margin: 0 auto;
+  max-width: 660px;
+  margin: 0;
+  font-size: 0.95rem;
+  color: #dcf7fc;
+  line-height: 1.55;
 }
 
-.impacto-potencial h3 {
-    color: #002328;
-    font-size: 1.5rem;
-    margin-top: 0;
+.btns-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 24px;
+  border-radius: 20px;
+  border: none;
+  background: #ffffff;
+  color: #004f5b;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.2s ease;
 }
 
-.impacto-potencial p {
-    color: #004f5b;
-    margin-bottom: 35px;
+.btns-white:hover {
+  background: #e2f8fc;
+  transform: translateY(-2px);
 }
 
-/* GRID DE 3 COLUMNAS (CIFRAS) */
-.grid-impacto {
-    display: flex;
-    gap: 20px;
+/* ---------- BOTÓN FLOTANTE ---------- */
+.regresar-inicio {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #28e2ff;
+  background: linear-gradient(135deg, #004f5b 0%, #007b8e 100%);
+  color: #ffffff;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 35, 40, 0.25);
+  z-index: 90;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Tarjetas Blancas de los números */
-.grid-impacto > div {
-    flex: 1;
-    background-color: #ffffff;
-    border: 1px solid rgba(0, 123, 142, 0.15);
-    border-radius: 16px;
-    padding: 30px;
-    text-align: center;
-    box-shadow: 0 4px 12px rgba(0, 35, 40, 0.06);
-}
-
-.grid-impacto h4 {
-    font-size: 2.5rem;
-    color: #007b8e;
-    margin: 0;
-    font-weight: 800;
-}
-
-.grid-impacto p {
-    font-size: 0.95rem;
-    color: #004f5b;
-    margin: 10px 0 0 0;
-}
-
-.banner-final {
-    background: linear-gradient(90deg, #002328 0%, #004f5b 55%, #007b8e 100%);
-    border-radius: 20px;
-    padding: 60px 40px;
-    text-align: center;
-    color: white;
-    max-width: 1100px;
-    margin: 60px auto;
-}
-
-.banner-final h2 {
-    font-size: 2.5rem;
-    margin-bottom: 20px;
-    font-weight: 600;
-}
-
-.banner-final p {
-    font-size: 1.2rem;
-    max-width: 800px;
-    margin: 0 auto 30px;
-    line-height: 1.6;
-    color: #e6f7fa;
-}
-@media (max-width:768px) {
-    .amenaza-img{
-        img{
-            width: 600px;
-            height: 210px;
-            border-radius: 60px;
-        }   
-    }
-    .principales-amenazas{
-        display: flex;
-        flex-direction: column;
-    }
-    .grid-consecuencias{
-        display: flex;
-        flex-direction: column;
-    }
-    .grid-regiones{
-        display: flex;
-        flex-direction: column;
-    }
-    .contenedor-columnas{
-        display: flex;
-        flex-direction: column;
-    }
-    .columna{
-        width: 80%;
-    }
+.regresar-inicio:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(0, 123, 142, 0.35);
 }
