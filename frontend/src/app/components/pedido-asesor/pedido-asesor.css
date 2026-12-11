@@ -1,122 +1,425 @@
-/* Paleta Aqua Nova: #002328 #004f5b #007b8e #00a7c1 #00d3f4 */
+/* Paleta Aqua Nova: #002328 #004f5b #007b8e #00a7c1 #00d3f4 #28e2ff */
 
-.panel-pedido{
-  background: white;
-  border: 1px solid rgba(0, 123, 142, 0.25);
+.panel-pedido {
+  background: #ffffff;
+  border: 1px solid rgba(0, 123, 142, 0.22);
+  border-top: 4px solid #00a7c1;
+  border-radius: 18px;
+  padding: 18px 20px;
+  color: #002328;
+  box-shadow: 0 8px 24px rgba(0, 35, 40, 0.06);
+}
+
+.panel-pedido h3 {
+  color: #002328;
+  font-size: 1.05rem;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e6f7fa;
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.contador-items {
+  background: linear-gradient(135deg, #007b8e 0%, #00a7c1 100%);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 2px 10px;
+  font-size: 0.78em;
+  font-weight: 700;
+}
+
+.vacio {
+  font-size: 0.88em;
+  color: #004f5b;
+  background: #f4fafb;
+  padding: 12px 14px;
   border-radius: 12px;
-  padding: 14px;
+  border: 1px dashed rgba(0, 123, 142, 0.3);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ---------- LISTA DE ITEMS ---------- */
+.items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 290px;
+  overflow-y: auto;
+}
+
+.items li {
+  background: #f4fafb;
+  border: 1px solid rgba(0, 123, 142, 0.18);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.9em;
+}
+
+.item-info strong {
   color: #002328;
 }
-.panel-pedido h3{ color: #004f5b; margin-bottom: 10px; }
-.contador-items{
-  background: #007b8e;
-  color: white;
-  border-radius: 10px;
-  padding: 0 8px;
-  font-size: 0.8em;
-}
-.vacio{ font-size: 0.9em; color: #004f5b; }
 
-.items{ list-style: none; display: flex; flex-direction: column; gap: 8px; }
-.items li{ border-bottom: 1px solid rgba(0, 123, 142, 0.15); padding-bottom: 8px; }
-.item-info{ display: flex; flex-direction: column; font-size: 0.9em; }
-.item-info span{ color: #004f5b; font-size: 0.85em; }
-.item-acciones{ display: flex; align-items: center; gap: 6px; margin-top: 4px; }
-.item-acciones button{
+.item-info span {
+  color: #007b8e;
+  font-size: 0.84em;
+  font-weight: 600;
+}
+
+.item-acciones {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.item-acciones button {
   width: 26px;
   height: 26px;
+  border: 1px solid rgba(0, 123, 142, 0.4);
+  background: #ffffff;
+  color: #004f5b;
+  border-radius: 50%;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.item-acciones button:hover:not(:disabled) {
+  background: #007b8e;
+  border-color: #007b8e;
+  color: #ffffff;
+}
+
+.item-acciones button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.cantidad {
+  min-width: 22px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.subtotal {
+  margin-left: auto;
+  font-weight: 800;
+  color: #004f5b;
+  font-size: 0.9rem;
+}
+
+.item-acciones .quitar {
+  border-color: rgba(178, 59, 59, 0.4);
+  color: #b23b3b;
+  font-size: 0.75rem;
+}
+
+.item-acciones .quitar:hover:not(:disabled) {
+  background: #b23b3b;
+  border-color: #b23b3b;
+  color: #ffffff;
+}
+
+.aviso-stock {
+  display: inline-block;
+  margin-top: 6px;
+  color: #8a5a00;
+  background: #fff8e1;
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 0.75em;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 12px 0;
+  padding-top: 10px;
+  border-top: 1px solid #e6f7fa;
+  font-size: 0.96rem;
+  color: #004f5b;
+}
+
+.total strong {
+  font-size: 1.15rem;
+  color: #002328;
+}
+
+/* ---------- BOTONES PROPORCIONADOS AQUA NOVA ---------- */
+.finalizar,
+.principal,
+.secundario {
+  height: 38px;
+  border-radius: 20px;
+  padding: 0 20px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.finalizar,
+.principal {
+  background: linear-gradient(135deg, #007b8e 0%, #004f5b 100%);
+  color: #ffffff;
   border: 1px solid #007b8e;
-  background: #f4fafb;
-  color: #004f5b;
-  border-radius: 6px;
-  cursor: pointer;
-}
-.item-acciones button:disabled{ opacity: 0.4; cursor: not-allowed; }
-.cantidad{ min-width: 20px; text-align: center; }
-.subtotal{ margin-left: auto; font-weight: bold; color: #007b8e; }
-.item-acciones .quitar{ border-color: #b23b3b; color: #b23b3b; }
-.aviso-stock{ color: #8a5a00; font-size: 0.75em; }
-
-.total{ text-align: right; margin: 10px 0; }
-.finalizar, .principal{
-  background: #004f5b;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 9px 16px;
-  cursor: pointer;
-}
-.finalizar{ width: 100%; }
-.finalizar:hover, .principal:hover{ background: #007b8e; }
-.secundario{
-  background: white;
-  color: #004f5b;
-  border: 1px solid #004f5b;
-  border-radius: 8px;
-  padding: 9px 16px;
-  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 35, 40, 0.14);
 }
 
-/* Ventanas (confirmación y factura) */
-.fondo-modal{
+.finalizar {
+  width: 100%;
+}
+
+.finalizar:hover:not(:disabled),
+.principal:hover:not(:disabled) {
+  background: linear-gradient(135deg, #00a7c1 0%, #007b8e 100%);
+  border-color: #00a7c1;
+  transform: translateY(-1px);
+}
+
+.secundario {
+  background: #ffffff;
+  color: #004f5b;
+  border: 1px solid rgba(0, 123, 142, 0.45);
+}
+
+.secundario:hover:not(:disabled) {
+  background: #e6f7fa;
+  color: #002328;
+}
+
+/* ---------- VENTANAS MODALES (CONFIRMACIÓN Y FACTURA) ---------- */
+.fondo-modal {
   position: fixed;
   inset: 0;
-  background: rgba(0, 35, 40, 0.55);
+  background: rgba(0, 35, 40, 0.62);
+  backdrop-filter: blur(3px);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 16px;
   z-index: 1000;
 }
-.modal{
-  background: white;
+
+.modal {
+  background: #ffffff;
   color: #002328;
-  border-radius: 12px;
-  padding: 22px;
-  width: min(480px, 100%);
+  border-radius: 18px;
+  border: 1px solid rgba(0, 123, 142, 0.24);
+  border-top: 5px solid #00a7c1;
+  padding: 24px 26px;
+  width: min(490px, 100%);
   max-height: 90vh;
   overflow-y: auto;
+  box-shadow: 0 18px 40px rgba(0, 35, 40, 0.28);
 }
-.modal h3{ color: #004f5b; margin-bottom: 8px; }
-.resumen{ list-style: none; margin: 10px 0; }
-.resumen li{ display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed rgba(0, 123, 142, 0.3); }
-.aviso-guardar{ font-size: 0.85em; color: #004f5b; }
-.error-guardar{ margin-top: 8px; padding: 8px 10px; border-radius: 6px; background: #fdecec; color: #7a1f1f; }
-.botones button:disabled{ opacity: 0.6; cursor: wait; }
-.estado-pendiente{
+
+.modal h3 {
+  color: #002328;
+  font-size: 1.2rem;
+  margin: 0 0 8px;
+}
+
+.resumen {
+  list-style: none;
+  margin: 12px 0;
+  padding: 10px 14px;
+  background: #f4fafb;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 123, 142, 0.18);
+}
+
+.resumen li {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 0.9rem;
+  border-bottom: 1px dashed rgba(0, 123, 142, 0.25);
+}
+
+.resumen li:last-child {
+  border-bottom: none;
+}
+
+.resumen li span {
+  font-weight: 700;
+  color: #007b8e;
+}
+
+.aviso-guardar {
+  font-size: 0.85em;
+  color: #004f5b;
+  background: #f4fafb;
+  padding: 10px 12px;
+  border-left: 3px solid #00a7c1;
+  border-radius: 8px;
+}
+
+.error-guardar {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fdecec;
+  border: 1px solid #f5c2c7;
+  color: #7a1f1f;
+  font-size: 0.86rem;
+}
+
+.botones button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.estado-pendiente {
   margin-top: 4px;
   align-self: flex-end;
   background: #fff3cd;
   color: #6b4e00;
   border: 1px solid #e0b100;
-  border-radius: 10px;
-  padding: 1px 10px;
-  font-weight: bold;
+  border-radius: 20px;
+  padding: 2px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
 }
-.botones{ display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 14px; }
 
-/* Factura */
-.factura{ width: min(760px, 100%); }
-.factura-encabezado{
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+/* ---------- FACTURA ---------- */
+.factura {
+  width: min(760px, 100%);
+}
+
+.factura-encabezado {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  border-bottom: 3px solid #007b8e;
-  padding-bottom: 10px;
-  margin-bottom: 12px;
+  background: linear-gradient(135deg, #002328 0%, #004f5b 65%, #007b8e 100%);
+  color: #ffffff;
+  padding: 18px 20px;
+  border-radius: 14px;
+  margin-bottom: 14px;
 }
-.factura-encabezado h2{ color: #004f5b; }
-.factura-encabezado p{ font-size: 0.85em; }
-.factura-datos{ display: flex; flex-direction: column; text-align: right; font-size: 0.9em; }
-.cliente{ margin-bottom: 10px; }
-.factura table{ width: 100%; border-collapse: collapse; font-size: 0.9em; }
-.factura th{ background: #004f5b; color: white; padding: 8px; text-align: left; }
-.factura td{ padding: 8px; border-bottom: 1px solid rgba(0, 123, 142, 0.2); }
-.factura .num{ text-align: right; white-space: nowrap; }
-.factura tfoot td{ font-weight: bold; font-size: 1.05em; border-top: 2px solid #004f5b; }
-.nota{ margin-top: 12px; font-size: 0.75em; color: #004f5b; }
 
-@media (max-width: 600px){
-  .factura-encabezado{ flex-direction: column; }
-  .factura-datos{ text-align: left; }
+.factura-encabezado h2 {
+  color: #28e2ff;
+  margin: 0 0 4px;
+}
+
+.factura-encabezado p {
+  font-size: 0.85em;
+  color: #dcf7fc;
+  margin: 0;
+}
+
+.factura-datos {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  font-size: 0.88em;
+  gap: 2px;
+}
+
+.cliente {
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  background: #f4fafb;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 123, 142, 0.18);
+  font-size: 0.92rem;
+}
+
+.factura table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9em;
+}
+
+.factura th {
+  background: #004f5b;
+  color: #ffffff;
+  padding: 9px 10px;
+  text-align: left;
+}
+
+.factura td {
+  padding: 9px 10px;
+  border-bottom: 1px solid rgba(0, 123, 142, 0.2);
+}
+
+.factura .num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.factura tfoot td {
+  font-weight: 800;
+  font-size: 1.05em;
+  background: #f4fafb;
+  border-top: 2px solid #004f5b;
+}
+
+.nota {
+  margin-top: 14px;
+  font-size: 0.78em;
+  line-height: 1.45;
+  color: #004f5b;
+  background: #f4fafb;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+  .factura-encabezado {
+    flex-direction: column;
+  }
+  .factura-datos {
+    text-align: left;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .factura-imprimible,
+  .factura-imprimible * {
+    visibility: visible;
+  }
+  .fondo-modal {
+    position: static;
+    background: none;
+    padding: 0;
+  }
+  .modal.factura {
+    box-shadow: none;
+    border: none;
+    max-width: 100%;
+    padding: 0;
+  }
+  .no-imprimir {
+    display: none !important;
+  }
 }

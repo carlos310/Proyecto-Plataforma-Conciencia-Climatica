@@ -1,7 +1,21 @@
-<app-users-main-form (datosListos)="recibirDatos($event)"></app-users-main-form>
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <span class="login-badge">AQUA NOVA</span>
+      <h2>Iniciar Sesión</h2>
+      <p>Ingresa tus credenciales para acceder a la plataforma</p>
+    </div>
 
-<button (click)="handleLogin()">Ingresar</button>
+    <div class="login-form-body">
+      <app-users-main-form (datosListos)="recibirDatos($event)"></app-users-main-form>
+    </div>
 
-<div *ngIf="mensajeError" class="error">
-  {{ mensajeError }}
+    <div class="login-actions">
+      <button type="button" class="btn-aqua" (click)="handleLogin()">Ingresar</button>
+    </div>
+
+    <div *ngIf="mensajeError" class="error">
+      {{ mensajeError }}
+    </div>
+  </div>
 </div>

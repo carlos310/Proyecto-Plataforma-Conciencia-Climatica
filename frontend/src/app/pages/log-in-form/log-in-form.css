@@ -8,26 +8,123 @@
    #28e2ff
 */
 
-button{
-    display: flex;
-    border-color: #007b8e;
-    border-radius: 13px;
-    background-color: #007b8e;
-    color: white;
-    width: 200px;
-    height: 50px;
-    font-size: 150%;
-    transition: 1s ease;
-    box-shadow: 0 7px 15px rgba(0, 35, 40, 0.12);
-    padding: 30px 20px; 
-    align-self: center;
-    align-items: center;
-    justify-content: center;
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: calc(100vh - 120px);
+  background-color: #f4fafb;
 }
 
-button:hover{
-    background-color: #00a7c1;
-    border-color: #00a7c1;
-    transform: scale(1.2);
-    box-shadow: 0 7px 15px rgba(0, 79, 91, 0.18);
+.login-container {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border: 1px solid rgba(0, 123, 142, 0.22);
+  border-top: 5px solid #00a7c1;
+  border-radius: 18px;
+  padding: 34px 30px;
+  box-shadow: 0 12px 30px rgba(0, 35, 40, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.login-header {
+  text-align: center;
+  width: 100%;
+}
+
+/* Badge AQUA NOVA con contraste oscuro + cian luminoso */
+.login-badge {
+  display: inline-block;
+  padding: 5px 16px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #002328 0%, #004f5b 100%);
+  color: #28e2ff;
+  border: 1px solid #00d3f4;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 12px rgba(0, 35, 40, 0.16);
+}
+
+.login-header h2 {
+  margin: 0 0 6px;
+  font-size: 23px;
+  font-weight: 700;
+  color: #002328;
+}
+
+.login-header p {
+  margin: 0;
+  font-size: 13.5px;
+  color: #004f5b;
+}
+
+.login-form-body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-actions {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+/* Botón estilizado y proporcionado */
+.login-card button,
+.btn-aqua {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 210px;
+  height: 38px;
+  padding: 0 26px;
+  border-radius: 20px;
+  border: 1px solid #007b8e;
+  background: linear-gradient(135deg, #007b8e 0%, #004f5b 100%);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 35, 40, 0.14);
+  transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.25s ease;
+}
+
+.login-card button:hover,
+.btn-aqua:hover {
+  background: linear-gradient(135deg, #00a7c1 0%, #007b8e 100%);
+  border-color: #00a7c1;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 123, 142, 0.24);
+}
+
+.error {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background-color: #fdecea;
+  border: 1px solid #f5c2c7;
+  color: #842029;
+  font-size: 13.5px;
+  text-align: center;
 }
