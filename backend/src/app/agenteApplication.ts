@@ -1,19 +1,14 @@
 import type { modeloPort } from "../domain/agentePort.js";
 import { graph, type Grafo } from "../agent/grafo.js";
 import type { CatalogoPort } from "../agent/nodes/cargarCatalogo.js";
-import { crearNodoMantenimiento } from "../agent/nodes/mantenimiento.js";
 
 import type {
   ItemPedidoEntrada,
   MantenimientoRespuesta,
-  ProductoCatalogo,
 } from "../agent/schemas.js";
 
 export class AgenteApplication {
   private grafo: Grafo;
-
-  private readonly modelo: modeloPort;
-  private readonly catalogo: CatalogoPort;
 
   constructor(
     modelo: modeloPort,
@@ -23,9 +18,6 @@ export class AgenteApplication {
       modelo,
       catalogo,
     });
-
-    this.modelo = modelo;
-    this.catalogo = catalogo;
   }
 
   // Consulta normal del agente.
@@ -41,6 +33,7 @@ export class AgenteApplication {
     }
 
     return this.grafo.invoke({
+      modo: "consulta",
       mensaje: texto,
       pedido,
     });
@@ -49,26 +42,16 @@ export class AgenteApplication {
   async generarMantenimiento(
     pedido: ItemPedidoEntrada[],
   ): Promise<MantenimientoRespuesta> {
-    // Obtiene los productos reales desde la base de datos
-    const lista = await this.catalogo.getProductoAllProducto();
+    const estado = await this.grafo.invoke({
+      modo: "mantenimiento",
+      mensaje: "",
+      pedido,
+    });
 
-  
-    const catalogo: ProductoCatalogo[] = lista.map((producto) => ({
-      id: Number(producto.id),
-      nombre: producto.name,
-      categoria: producto.category,
-      descripcion: producto.description,
-      medidas: producto.measure ?? "",
-      material: producto.material ?? "",
-      precio: Number(producto.sellValue),
-      stock: String(producto.stock ?? "0"),
-    }));
+    if (!estado.mantenimiento) {
+      throw new Error("El grafo no generó las instrucciones de mantenimiento");
+    }
 
-    const nodoMantenimiento = crearNodoMantenimiento(
-      this.modelo,
-      catalogo,
-    );
-
-    return nodoMantenimiento(pedido);
+    return estado.mantenimiento;
   }
 }

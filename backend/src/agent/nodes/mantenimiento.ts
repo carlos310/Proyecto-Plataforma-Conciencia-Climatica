@@ -8,6 +8,7 @@ import {
   type MantenimientoRespuesta,
   type ProductoCatalogo,
 } from "../schemas.js";
+import type { EstadoAgenteTipo } from "../states.js";
 
 function resolverPedido(
   items: ItemPedidoEntrada[],
@@ -245,20 +246,21 @@ function respuestaDeRespaldo(
   };
 }
 
-export const crearNodoMantenimiento = (
-  modelo: modeloPort,
-  catalogo: ProductoCatalogo[],
-) =>
+export const crearNodoMantenimiento = (modelo: modeloPort) =>
   async (
-    pedidoEntrada: ItemPedidoEntrada[],
-  ): Promise<MantenimientoRespuesta> => {
+    estado: Pick<EstadoAgenteTipo, "pedido" | "catalogo">,
+  ): Promise<{ mantenimiento: MantenimientoRespuesta }> => {
+    const pedidoEntrada = estado.pedido ?? [];
+    const catalogo = estado.catalogo ?? [];
     const pedido = resolverPedido(pedidoEntrada, catalogo);
 
     if (!pedido.length) {
       return {
-        resumen:
-          "No encontramos productos válidos en el pedido confirmado.",
-        instrucciones: [],
+        mantenimiento: {
+          resumen:
+            "No encontramos productos válidos en el pedido confirmado.",
+          instrucciones: [],
+        },
       };
     }
 
@@ -275,16 +277,16 @@ export const crearNodoMantenimiento = (
           "[Mantenimiento] Gemini devolvió contenido inválido. Se usarán instrucciones de respaldo.",
         );
 
-        return respuestaDeRespaldo(pedido);
+        return { mantenimiento: respuestaDeRespaldo(pedido) };
       }
 
-      return normalizarRespuesta(respuesta, pedido);
+      return { mantenimiento: normalizarRespuesta(respuesta, pedido) };
     } catch (error) {
       console.warn(
         "[Mantenimiento] No fue posible obtener respuesta de Gemini. Se usarán instrucciones de respaldo.",
         error instanceof Error ? error.message : error,
       );
 
-      return respuestaDeRespaldo(pedido);
+      return { mantenimiento: respuestaDeRespaldo(pedido) };
     }
   };

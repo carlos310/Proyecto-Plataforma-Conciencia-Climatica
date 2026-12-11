@@ -4,9 +4,15 @@
 // agent/states.ts
 import { Annotation } from "@langchain/langgraph";
 import type { AlertaStock } from "./nodes/validarStock.js";
-import type { ItemPedidoEntrada, ProductoCatalogo, Respuesta } from "./schemas.js";
+import type {
+  ItemPedidoEntrada,
+  MantenimientoRespuesta,
+  ProductoCatalogo,
+  Respuesta,
+} from "./schemas.js";
 
 export const EstadoAgente = Annotation.Root({
+  modo: Annotation<"consulta" | "mantenimiento">(),
   mensaje: Annotation<string>(),
   // Productos que el usuario ya tiene en su pedido (solo id y cantidad; el resto sale del catálogo)
   pedido: Annotation<ItemPedidoEntrada[]>(),
@@ -15,6 +21,7 @@ export const EstadoAgente = Annotation.Root({
   // Alertas generadas al validar existencias reales contra el pedido del usuario (nodo validarStock)
   alertasStock: Annotation<AlertaStock[]>(),
   respuesta: Annotation<Respuesta>(),
+  mantenimiento: Annotation<MantenimientoRespuesta | undefined>(),
 });
 
 export type EstadoAgenteTipo = typeof EstadoAgente.State;
