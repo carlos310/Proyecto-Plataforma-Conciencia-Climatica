@@ -11,18 +11,40 @@ import { authenticateToken } from "../web/authMiddleware.js";
 
 const agenteRouter = Router();
 
-// 1) adaptadores: hablan con el exterior
+// 1) Adaptadores
 const ticketAdapter = new TicketAdapter();
 const modeloAdapter = new GeminiModeloAdapter();
-const productoAdapter = new ProductoAdapter(); // catálogo: productos activos de la base de datos
-// 2) aplicaciones: la lógica
-const ticketApp = new ticketApplication(ticketAdapter);
-const agenteApp = new AgenteApplication(modeloAdapter, productoAdapter);
-const asesoriaApp = new AsesoriaApplication(ticketApp, agenteApp);
-// 3) controller
-const agenteController = new AgenteController(asesoriaApp);
+const productoAdapter = new ProductoAdapter();
 
-agenteRouter.post("/consulta", authenticateToken, (req: Request, res: Response) =>
-    agenteController.consultar(req, res));
+// 2) Aplicaciones
+const ticketApp = new ticketApplication(ticketAdapter);
+const agenteApp = new AgenteApplication(
+    modeloAdapter,
+    productoAdapter,
+);
+const asesoriaApp = new AsesoriaApplication(
+    ticketApp,
+    agenteApp,
+);
+
+// 3) Controlador
+const agenteController = new AgenteController(
+    asesoriaApp,
+);
+
+agenteRouter.post(
+    "/consulta",
+    authenticateToken,
+    (req: Request, res: Response) =>
+        agenteController.consultar(req, res),
+);
+
+// Nueva ruta para el nodo de mantenimiento
+agenteRouter.post(
+    "/mantenimiento",
+    authenticateToken,
+    (req: Request, res: Response) =>
+        agenteController.mantenimiento(req, res),
+);
 
 export default agenteRouter;

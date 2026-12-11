@@ -1,13 +1,30 @@
-import { Component, EventEmitter, HostListener, Output } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  HostListener,
+  Output,
+} from '@angular/core';
+
 import { DatePipe, DecimalPipe } from '@angular/common';
+
 import { PedidoService } from '../../pages/asesor-agente/pedido.service';
-import { registrarPedido } from '../../../../src/infrastructure/adapter/agenteAdapter.js';
-import type { FacturaPedido, ItemPedido } from '../../../../src/domain/agente.js';
+
+import {
+  generarMantenimiento,
+  registrarPedido,
+} from '../../../../src/infrastructure/adapter/agenteAdapter.js';
+
+import type {
+  FacturaPedido,
+  ItemPedido,
+  MantenimientoPedido,
+} from '../../../../src/domain/agente.js';
 
 type Paso = 'pedido' | 'confirmar' | 'factura';
 
-// Panel "Mi pedido" del asesor: lista los productos elegidos, pregunta si quiere agregar algo más
-// y, si no, guarda el pedido en la base de datos (venta + factura PENDIENTE de pago) y muestra la factura.
+// Panel "Mi pedido" del asesor.
+// Lista los productos, registra la factura y genera
+// instrucciones personalizadas de mantenimiento.
 @Component({
   selector: 'app-pedido-asesor',
   imports: [DecimalPipe, DatePipe],
@@ -19,15 +36,27 @@ export class PedidoAsesor {
   @Output() seguirComprando = new EventEmitter<void>();
 
   paso: Paso = 'pedido';
+
   guardando = false;
+
   errorGuardar = '';
-  // Factura tal como quedó guardada (número, precios y total los calcula el backend)
+
+  // Factura guardada por el backend
   factura: FacturaPedido | null = null;
+
+  // Respuesta generada por el nodo de mantenimiento
+  mantenimiento: MantenimientoPedido | null = null;
+
+  // Error independiente del nodo de mantenimiento
+  errorMantenimiento = '';
 
   constructor(public pedido: PedidoService) {}
 
   finalizar() {
-    if (!this.pedido.items.length) return;
+    if (!this.pedido.items.length) {
+      return;
+    }
+
     this.errorGuardar = '';
     this.paso = 'confirmar';
   }
@@ -37,17 +66,60 @@ export class PedidoAsesor {
     this.seguirComprando.emit();
   }
 
-  // "No, generar mi factura": guarda el pedido y, si todo sale bien, muestra la factura y vacía el pedido
+  // Primero guarda la factura.
+  // Después ejecuta el nodo de mantenimiento.
   async generarFactura() {
-    if (this.guardando) return; // evita guardar dos veces con doble clic
+    if (this.guardando) {
+      return;
+    }
+
     this.guardando = true;
     this.errorGuardar = '';
+    this.errorMantenimiento = '';
+    this.mantenimiento = null;
+
     try {
-      this.factura = await registrarPedido(this.pedido.items);
+      // Solo enviamos el id y la cantidad.
+      // El backend valida los precios y los datos reales.
+      const itemsConfirmados = this.pedido.items.map(
+        ({ id, cantidad }) => ({
+          id,
+          cantidad,
+        }),
+      );
+
+      // Paso 1: registrar la factura
+      this.factura = await registrarPedido(
+        itemsConfirmados,
+      );
+
+      // Paso 2: ejecutar el nodo de mantenimiento
+      try {
+        this.mantenimiento =
+          await generarMantenimiento(
+            itemsConfirmados,
+          );
+      } catch (error) {
+        // La factura ya fue creada.
+        // Si falla la IA, la factura se sigue mostrando.
+        this.mantenimiento = null;
+
+        this.errorMantenimiento =
+          error instanceof Error
+            ? error.message
+            : 'No se pudieron generar las instrucciones de mantenimiento.';
+      }
+
+      // Limpiar el pedido después de registrar la factura
       this.pedido.vaciar();
+
+      // Mostrar la factura y las instrucciones
       this.paso = 'factura';
     } catch (error) {
-      this.errorGuardar = error instanceof Error ? error.message : 'No se pudo guardar la factura. Intenta de nuevo.';
+      this.errorGuardar =
+        error instanceof Error
+          ? error.message
+          : 'No se pudo guardar la factura. Intenta de nuevo.';
     } finally {
       this.guardando = false;
     }
@@ -62,12 +134,17 @@ export class PedidoAsesor {
   }
 
   cerrar() {
-    if (this.guardando) return;
+    if (this.guardando) {
+      return;
+    }
+
     this.paso = 'pedido';
   }
 
   @HostListener('document:keydown.escape')
   alPresionarEscape() {
-    if (this.paso !== 'pedido') this.cerrar();
+    if (this.paso !== 'pedido') {
+      this.cerrar();
+    }
   }
 }

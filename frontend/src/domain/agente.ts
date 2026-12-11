@@ -1,6 +1,10 @@
-// Tipos del asesor con IA (backend: POST /api/agente/consulta y GET /api/ticket-agente/mios)
+// Tipos del asesor con IA
+// backend: POST /api/agente/consulta
+// backend: GET /api/ticket-agente/mios
+// backend: POST /api/agente/mantenimiento
 
-// Producto de Aqua Nova recomendado por el agente (datos tomados de la base de datos)
+// Producto de Aqua Nova recomendado por el agente
+// Datos tomados de la base de datos
 export interface ProductoRecomendado {
     id: number;
     nombre: string;
@@ -13,13 +17,14 @@ export interface ProductoRecomendado {
     motivo: string;
 }
 
-// Algo útil para el cliente que Aqua Nova NO vende
+// Algo útil para el cliente que Aqua Nova no vende
 export interface SugerenciaExterna {
     nombre: string;
     motivo: string;
 }
 
-// Respuesta estructurada del agente (backend/src/agent/schemas.ts → Respuesta)
+// Respuesta estructurada del agente
+// backend/src/agent/schemas.ts → Respuesta
 export interface RespuestaAgente {
     resumen: string;
     recomendaciones: string[];
@@ -42,18 +47,22 @@ export interface TicketAgente {
     fechaCreacionTicket: string;
 }
 
-// Producto que el usuario agregó a su pedido desde las recomendaciones del asesor
+// Producto que el usuario agregó a su pedido
+// desde las recomendaciones del asesor
 export interface ItemPedido {
     id: number;
     nombre: string;
     categoria: string;
     precio: number;
     cantidad: number;
-    // Máximo según el stock del producto (null si el stock no es un número)
+
+    // Máximo según el stock del producto
+    // null si el stock no es un número
     stockMax: number | null;
 }
 
-// Factura guardada en la base de datos al finalizar el pedido (backend: POST /api/pedidos)
+// Factura guardada en la base de datos
+// backend: POST /api/pedidos
 export interface LineaFactura {
     productoId: number;
     nombre: string;
@@ -73,6 +82,22 @@ export interface FacturaPedido {
     lineas: LineaFactura[];
     cantidad: number;
     total: number;
+}
+
+// Instrucción generada por el nodo de mantenimiento
+// después de confirmar el pedido
+export interface InstruccionMantenimiento {
+    producto: string;
+    cantidad: number;
+    instalacion: string;
+    uso: string;
+    mantenimiento: string;
+}
+
+// Respuesta completa del nodo de mantenimiento
+export interface MantenimientoPedido {
+    resumen: string;
+    instrucciones: InstruccionMantenimiento[];
 }
 
 // Mensaje mostrado en la conversación de la pantalla

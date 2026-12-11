@@ -81,3 +81,70 @@ export const PerfilSchema = z.object({
   faltantes: z.array(z.string()),
 });
 export type Perfil = z.infer<typeof PerfilSchema>;
+export const MantenimientoModeloSchema = z.object({
+  resumen: z.string(),
+
+  instrucciones: z.array(
+    z.object({
+      producto: z.string(),
+      cantidad: z.number().int().positive(),
+      instalacion: z.string(),
+      uso: z.string(),
+      mantenimiento: z.string(),
+    }),
+  ),
+});
+
+export const FORMATO_MANTENIMIENTO_MODELO = {
+  type: "OBJECT",
+
+  properties: {
+    resumen: {
+      type: "STRING",
+    },
+
+    instrucciones: {
+      type: "ARRAY",
+
+      items: {
+        type: "OBJECT",
+
+        properties: {
+          producto: {
+            type: "STRING",
+          },
+
+          cantidad: {
+            type: "INTEGER",
+          },
+
+          instalacion: {
+            type: "STRING",
+          },
+
+          uso: {
+            type: "STRING",
+          },
+
+          mantenimiento: {
+            type: "STRING",
+          },
+        },
+
+        required: [
+          "producto",
+          "cantidad",
+          "instalacion",
+          "uso",
+          "mantenimiento",
+        ],
+      },
+    },
+  },
+
+  required: ["resumen", "instrucciones"],
+} as const;
+
+export type MantenimientoRespuesta = z.infer<
+  typeof MantenimientoModeloSchema
+>;

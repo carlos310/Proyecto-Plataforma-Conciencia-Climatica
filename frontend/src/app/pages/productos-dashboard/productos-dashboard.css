@@ -1,38 +1,103 @@
-/* Paleta de colores corporativa Aqua Nova:
-   #000000
-   #002328
-   #004f5b
-   #007b8e
-   #00a7c1
-   #00d3f4
-   #28e2ff
-*/
+/* Paleta Aqua Nova: #002328 #004f5b #007b8e #00a7c1 #00d3f4 #28e2ff */
 
-section{
-    background-color: #f4fafb;
-    color: #002328;
-    padding: 30px 20px;
-    gap: 20px;
-    min-height: auto;
+:host {
+  display: block;
+  background-color: #f4fafb;
+  color: #002328;
+  min-height: calc(100vh - 100px);
 }
+
+section {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 28px 24px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Encabezado visual */
+section::before {
+  content: "Catálogo de Productos · Aqua Nova";
+  display: block;
+  padding: 26px 32px;
+  border-radius: 20px;
+  background: linear-gradient(125deg, #002328 0%, #004f5b 60%, #007b8e 100%);
+  color: #ffffff;
+  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  border-left: 6px solid #28e2ff;
+  box-shadow: 0 12px 28px rgba(0, 35, 40, 0.14);
+}
+
+/* Tarjeta contenedora de la tabla */
+.tabla-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background: #ffffff;
+  border: 1px solid rgba(0, 123, 142, 0.2);
+  border-top: 4px solid #00a7c1;
+  border-radius: 18px;
+  box-shadow: 0 10px 26px rgba(0, 35, 40, 0.07);
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
-  background-color: white;
+  min-width: 920px;
+  font-size: 0.9rem;
 }
 
-thead th {
-  background-color: #004f5b;
-  color: white;
-  padding: 10px;
-  text-align: center;
+thead {
+  background: linear-gradient(135deg, #002328 0%, #004f5b 100%);
+  color: #ffffff;
 }
 
-tbody td {
-  padding: 10px;
+th {
+  padding: 15px 16px;
+  text-align: left;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #dff8fd;
+  border-bottom: 2px solid #00a7c1;
+  white-space: nowrap;
+}
+
+/* Alineación numérica para precios y stock */
+th:nth-child(3),
+th:nth-child(4),
+td:nth-child(3),
+td:nth-child(4) {
+  text-align: right;
+  white-space: nowrap;
+}
+
+th:nth-child(5),
+td:nth-child(5) {
   text-align: center;
+  white-space: nowrap;
+}
+
+tbody tr {
+  border-bottom: 1px solid #e6f7fa;
+  transition: background-color 0.16s ease;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f9fdfe;
+}
+
+tbody tr:hover {
+  background-color: #eaf8fb;
+}
+
+td {
+  padding: 14px 16px;
   color: #002328;
-  border-bottom: 1px solid rgba(0, 123, 142, 0.20);
+  vertical-align: middle;
 }
 
 .agente {
@@ -205,4 +270,77 @@ tbody td {
   .entrada-agente button {
     min-height: 44px;
   }
+}
+
+/* Nombre destacado */
+td:nth-child(1) {
+  font-weight: 700;
+  color: #002328;
+}
+
+/* Descripción */
+td:nth-child(2) {
+  max-width: 300px;
+  color: #004f5b;
+  font-size: 0.87rem;
+  line-height: 1.45;
+}
+
+/* Precio de venta */
+td:nth-child(3) {
+  font-weight: 800;
+  color: #007b8e;
+  font-size: 0.95rem;
+}
+
+/* Precio de compra */
+td:nth-child(4) {
+  font-weight: 600;
+  color: #004f5b;
+}
+
+/* Stock */
+td:nth-child(5) {
+  font-weight: 700;
+  color: #004f5b;
+}
+
+/* Categoría */
+td:nth-child(6) {
+  font-weight: 700;
+  color: #007b8e;
+}
+
+/* Medidas y Material */
+td:nth-child(7),
+td:nth-child(8) {
+  font-size: 0.85rem;
+  color: #004f5b;
+  white-space: nowrap;
+}
+
+/* Botón flotante */
+.regresar-inicio {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #28e2ff;
+  background: linear-gradient(135deg, #004f5b 0%, #007b8e 100%);
+  color: #ffffff;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 35, 40, 0.25);
+  z-index: 90;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.regresar-inicio:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(0, 123, 142, 0.35);
 }
